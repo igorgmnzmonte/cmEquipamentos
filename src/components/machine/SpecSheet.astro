@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import type { Product } from '../../data/products';
 import routerX from '../../assets/RouterX.png';
 import Icon from '../Icon.astro';
-import MachineDrawing from './MachineDrawing.astro';
 import { specIcons } from '../../data/spec-icons';
 
 interface Props {
@@ -47,19 +46,16 @@ const apps = product.applications;
             <Image src={photo.src} alt={photo.alt} widths={[480, photo.src.width]} sizes="(min-width: 1024px) 600px, 92vw" class="spec-photo-img" />
           </div>
         ) : (
-          <div class="half-r">
-            <MachineDrawing product={product} />
-            {apps.length > 0 && (
-              <>
-                <h3 class="mt-10">Aplicações</h3>
-                <ul class="apps mt-5">
-                  {apps.map((a) => (
-                    <li>{a}</li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </div>
+          apps.length > 0 && (
+            <div class="half-r">
+              <h3>Aplicações</h3>
+              <ul class="apps mt-5">
+                {apps.map((a) => (
+                  <li>{a}</li>
+                ))}
+              </ul>
+            </div>
+          )
         )
       }
 
@@ -114,7 +110,7 @@ const apps = product.applications;
     grid-template-columns: minmax(7.5rem, 0.8fr) 2fr;
     align-items: center;
     gap: 1rem;
-    padding-block: 2rem;
+    padding-block: 1.6rem;
     border-bottom: 1px solid var(--color-line);
   }
   .spec-value {

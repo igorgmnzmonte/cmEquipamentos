@@ -119,11 +119,9 @@ describe('ajustes da verificação de layout e do gate', () => {
     expect(css).not.toMatch(/scroll-behavior:\s*smooth/);
   });
 
-  it('seções da home: rodapé alinhado no topo, telefone com área de toque, duas telas no celular', () => {
+  it('seções da home: rodapé alinhado no topo, telefone com área de toque', () => {
     expect(html).toMatch(/<footer class="closing[^"]*"[^>]*><div class="wrap closing-grid"[^>]*><div class="grid12 items-start/);
     expect(html).toMatch(/class="link inline-flex min-h-11 items-center font-display text-lg font-bold text-ink"/);
-    expect(html).toMatch(/<section id="diferenciais"[^>]*style="--hm: 2"/);
-    expect(html).toMatch(/<section id="contato"[^>]*style="--hm: 2"/);
     // o texto das fresas começa na linha da esquerda, embaixo do título
     expect(html).not.toMatch(/justify-between[^>]*>\s*<h2 id="fresas-h"/);
   });
@@ -145,12 +143,12 @@ describe('ajustes da verificação de layout e do gate', () => {
     }
   });
 
-  it('ficha com desenho marcado (quando não há segunda foto) e comparação com foto de cada linha', () => {
-    for (const slug of ['force-x', 'x-5-0-duo']) {
-      const marks = machine(slug).match(/class="drawing-mark"[^>]*title="([^"]+)"/g) ?? [];
-      expect(marks).toHaveLength(4);
+  it('ficha sem esquema genérico e comparação com foto de cada linha', () => {
+    for (const slug of ['cmrouter-x', 'force-x', 'x-5-0-duo']) {
+      // a ficha não inventa desenho da máquina: só a lista com ícones (e a foto real, na linha X)
+      expect(machine(slug)).not.toMatch(/drawing-mark|Esquema de frente/);
+      expect(machine(slug)).not.toMatch(/style="--hm: 2"/);
     }
-    expect(machine('cmrouter-x')).not.toContain('drawing-mark');
     for (const slug of ['cmrouter-x', 'force-x', 'x-5-0-duo']) {
       // três na tabela (tela larga) e três nos cartões (celular)
       expect(machine(slug).match(/class="cmp-img"/g) ?? []).toHaveLength(6);
