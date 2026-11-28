@@ -39,5 +39,9 @@ const [lead, ...rest] = reasons.map((r, i) => ({ ...r, icon: icons[i]! }));
   .lead-panel {
     background-color: #084a82;
     background-image: linear-gradient(105deg, transparent 0 68%, rgb(30 155 224 / 0.45) 68% 80%, transparent 80%);
+    /* a faixa fica só na metade de cima: o texto, no pé do painel, fica sobre o azul liso */
+    background-size: 100% 45%;
+    background-repeat: no-repeat;
+    background-position: top;
   }
 </style>
