@@ -1,0 +1,9 @@
+/** Junta a subpasta do site (ex.: /cmEquipamentos no GitHub Pages) a um caminho de public/. */
+export function joinBase(base: string, path: string): string {
+  const b = base.replace(/\/+$/, '');
+  const p = path.replace(/^\/+/, '');
+  return `${b}/${p}`;
+}
+
+/** Caminho de um arquivo de public/ já com a subpasta configurada no astro.config. */
+export const asset = (path: string) => joinBase(import.meta.env.BASE_URL, path);

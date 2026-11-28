@@ -1,0 +1,47 @@
+---
+import { reasons } from '../data/content';
+import Icon, { type IconName } from './Icon.astro';
+
+const icons: IconName[] = ['factory', 'beam', 'shield', 'training', 'wrench', 'headset'];
+const [lead, ...rest] = reasons.map((r, i) => ({ ...r, icon: icons[i]! }));
+---
+
+<section id="diferenciais" class="bg-surface" aria-labelledby="diferenciais-h">
+  <div class="wrap">
+    <h2 id="diferenciais-h">Fábrica própria em Cabedelo, com suporte local</h2>
+
+    <div class="grid12 mt-[var(--head-gap)] flex-1 gap-y-6">
+      <div class="lead-panel half-l relative flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-[1.25rem] p-8 text-white md:p-10">
+        <Icon name={lead!.icon} size={44} class="relative text-[#bfe3fa]" />
+        <h3 class="relative mt-auto pt-16 text-white">{lead!.title}</h3>
+        <p class="relative mt-3 max-w-md text-lg leading-relaxed text-white">{lead!.text}</p>
+      </div>
+
+      <ul class="half-r flex flex-col">
+        {
+          rest.map((r) => (
+            <li class="border-t border-line py-4 first:border-t-0 first:pt-0">
+              <h3 class="flex items-center gap-2.5">
+                <Icon name={r.icon} size={20} class="shrink-0 text-deep" />
+                {r.title}
+              </h3>
+              <p class="mt-1 text-[15px] leading-relaxed text-muted">{r.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* a faixa diagonal do logo, desenhada no próprio fundo do painel */
+  .lead-panel {
+    background-color: #084a82;
+    background-image: linear-gradient(105deg, transparent 0 68%, rgb(30 155 224 / 0.45) 68% 80%, transparent 80%);
+    /* a faixa fica só na metade de cima: o texto, no pé do painel, fica sobre o azul liso */
+    background-size: 100% 45%;
+    background-repeat: no-repeat;
+    background-position: top;
+  }
+</style>

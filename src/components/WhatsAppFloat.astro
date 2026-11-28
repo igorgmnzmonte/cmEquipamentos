@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+import { quoteMessage, waLink } from '../lib/whatsapp';
+---
+
+<nav class="actionbar" aria-label="Orçamento pelo WhatsApp">
+<!-- desktop: botão redondo no canto -->
+<a
+  href={waLink(quoteMessage())}
+  target="_blank"
+  rel="noopener"
+  aria-label="Falar no WhatsApp"
+  class="fixed bottom-7 right-7 z-50 hidden size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-[0_8px_24px_rgba(13,27,42,0.18)] transition-transform duration-200 hover:scale-105 sm:inline-flex"
+>
+  <Icon name="whatsapp" size={28} />
+</a>
+
+<!-- celular: barra de ação opaca no pé da tela, escondida enquanto o hero mostra o mesmo botão -->
+<div
+  id="actionbar"
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white px-6 py-3 transition-transform duration-200 sm:hidden"
+>
+  <a href={waLink(quoteMessage())} target="_blank" rel="noopener" class="btn btn--primary w-full">
+    <Icon name="whatsapp" size={20} />
+    Solicitar orçamento
+  </a>
+</div>
+</nav>
+
+<script>
+  const bar = document.getElementById('actionbar')!;
+  const hero = document.getElementById('topo');
+  if (hero) {
+    new IntersectionObserver(([e]) => bar.classList.toggle('translate-y-full', e!.isIntersecting), {
+      threshold: 0.25,
+    }).observe(hero);
+  }
+</script>

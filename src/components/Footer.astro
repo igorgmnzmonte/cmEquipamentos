@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/CMlogo.png';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { quoteMessage, waLink } from '../lib/whatsapp';
+
+const socials = [
+  { href: site.social.instagram, label: 'Instagram da CM Equipamentos', icon: 'instagram' },
+  { href: site.social.facebook, label: 'Facebook da CM Equipamentos', icon: 'facebook' },
+  { href: site.social.youtube, label: 'YouTube da CM Equipamentos', icon: 'youtube' },
+] as const;
+const year = new Date().getFullYear();
+---
+
+<footer class="closing bg-ink text-[#c4d3e0]">
+  <div class="wrap closing-grid">
+    <div class="grid12 items-center gap-y-12">
+      <div class="half-l lg:pr-8">
+        <h2 class="!text-white">Router CNC fabricada no Nordeste, com assistência perto de você</h2>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed">
+          Fábrica em {site.address.city}-{site.address.state}, atendendo marcenarias e gráficas de todo
+          o Nordeste.
+        </p>
+        <div class="mt-9">
+          <a href={waLink(quoteMessage())} target="_blank" rel="noopener" class="btn btn--primary">
+            Solicitar orçamento
+            <Icon name="arrow" size={18} />
+          </a>
+        </div>
+      </div>
+
+      <div class="half-r flex flex-col gap-10">
+        <div class="flex items-center gap-3">
+          <Image src={logo} alt="" width={56} height={56} class="size-14" />
+          <span class="font-display text-2xl font-extrabold text-white">CM Equipamentos</span>
+        </div>
+        <dl class="grid gap-8 sm:grid-cols-2">
+          <div>
+            <dt class="font-display font-bold text-white">WhatsApp</dt>
+            <dd class="mt-2">
+              <a href={waLink(quoteMessage())} target="_blank" rel="noopener" class="text-lg hover:text-white">
+                {site.phoneDisplay}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-display font-bold text-white">Fábrica</dt>
+            <dd class="mt-2 text-lg">{site.address.street}<br />{site.address.city} — {site.address.state}</dd>
+          </div>
+        </dl>
+        <div>
+          <p class="font-display font-bold text-white">Redes</p>
+          <ul class="mt-3 flex gap-3">
+            {
+              socials.map((s) => (
+                <li>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={s.label}
+                    class="inline-flex size-11 items-center justify-center rounded-lg ring-1 ring-white/15 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    <Icon name={s.icon} size={20} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="text-sm text-[#a3b5c5]">
+      © <span data-current-year>{year}</span> CM Equipamentos. Indústria nordestina de router CNC, laser CO2
+      e laser fiber.
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-current-year]').forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+</script>
+
+<style>
+  .closing-grid {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    row-gap: 4rem;
+  }
+</style>

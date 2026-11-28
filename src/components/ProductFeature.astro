@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import type { Product } from '../data/products';
+import Button from './Button.astro';
+import { quoteMessage, waLink } from '../lib/whatsapp';
+
+interface Props {
+  product: Product;
+  /** monta o momento picture-develops do kit nesta foto */
+  develop?: boolean;
+  surface?: boolean;
+}
+
+const { product, develop = false, surface = false } = Astro.props;
+const titleId = `${product.id}-h`;
+---
+
+<section id={product.id} class:list={[surface && 'bg-surface']} aria-labelledby={titleId}>
+  <div class="wrap">
+    <div class="grid12 flex-1 items-start gap-y-10">
+      <div class="half-l lg:pr-4">
+        <h2 id={titleId}>{product.name}, {product.note}</h2>
+        <p class="mt-5 max-w-[32rem] text-lg leading-relaxed text-muted">{product.description}</p>
+
+        {
+          product.specs.length > 0 && (
+            <dl class="mt-8 grid grid-cols-2 gap-x-6 border-t border-line">
+              {product.specs.map((s) => (
+                <div class="border-b border-line py-3.5">
+                  <dt class="text-sm text-muted">{s.label}</dt>
+                  <dd class="mt-0.5 font-display text-lg font-bold text-ink tabular">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+
+        {
+          product.sizes && (
+            <table class:list={['w-full text-left', product.specs.length ? 'mt-5' : 'mt-8']}>
+              <caption class="sr-only">Tamanhos de mesa da {product.name}</caption>
+              <thead>
+                <tr class="text-sm text-muted">
+                  <th scope="col" class="pb-2 font-normal">Mesa</th>
+                  <th scope="col" class="pb-2 text-right font-normal">Área útil</th>
+                </tr>
+              </thead>
+              <tbody>
+                {product.sizes.map((z) => (
+                  <tr class="border-t border-line">
+                    <th scope="row" class="py-2.5 font-display font-bold text-deep">{z.model}</th>
+                    <td class="py-2.5 text-right font-display font-semibold text-ink tabular">{z.area}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )
+        }
+
+        <div class="mt-8">
+          <Button href={waLink(quoteMessage(product.name))} external>Orçar a {product.short}</Button>
+        </div>
+      </div>
+
+      <div class="half-r">
+        {
+          develop ? (
+            <figure class="stage" data-moment="picture-develops">
+              <Image
+                src={product.image}
+                alt={product.imageAlt}
+                widths={[480, product.image.width]}
+                sizes="(min-width: 1024px) 600px, 92vw"
+                class:list={['stage-img', product.cropTop && 'crop-top']}
+              />
+            </figure>
+          ) : (
+            <div class="stage m-zoom">
+              <Image
+                src={product.image}
+                alt={product.imageAlt}
+                widths={[480, product.image.width]}
+                sizes="(min-width: 1024px) 600px, 92vw"
+                class:list={['stage-img', product.cropTop && 'crop-top']}
+              />
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stage {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-line);
+    background: linear-gradient(to bottom, var(--color-surface) 62%, var(--color-wash) 62%);
+  }
+  .stage-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+  .stage-img.crop-top {
+    aspect-ratio: 684 / 600;
+    width: 100%;
+    object-fit: cover;
+    object-position: top;
+    padding: 0;
+  }
+  @media (min-width: 1024px) {
+    .stage-img {
+      max-height: min(560px, calc(100svh - var(--padt) - var(--padb) - 40px));
+      object-fit: contain;
+    }
+    .stage-img.crop-top {
+      object-fit: cover;
+      width: auto;
+      margin-inline: auto;
+    }
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import { asset } from '../lib/base-path';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="page-type" content="product" />
+    <meta name="site-kind" content="other" />
+    <Seo title={title} description={description} />
+    <!-- camada de movimento e momentos do kit tasteskill, copiados sem alteração em public/assets -->
+    <link rel="stylesheet" href={asset('assets/motion/motion.css')} />
+    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <link rel="modulepreload" href={asset('assets/moments/moments.js')} />
+    <link rel="modulepreload" href={asset('assets/moments/lib.js')} />
+    <link rel="modulepreload" href={asset('assets/moments/picture-develops/moment.js')} />
+  </head>
+  <body>
+    <slot />
+    <script is:inline type="module" src={asset('assets/motion/motion.js')}></script>
+    <script is:inline type="module" src={asset('assets/moments/moments.js')}></script>
+  </body>
+</html>

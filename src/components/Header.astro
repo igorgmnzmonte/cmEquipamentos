@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/CMlogo.png';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { quoteMessage, waLink } from '../lib/whatsapp';
+
+const links = [
+  { href: '#linhas', label: 'Linhas' },
+  { href: '#diferenciais', label: 'Diferenciais' },
+  { href: '#como-funciona', label: 'Como funciona' },
+  { href: '#contato', label: 'Contato' },
+];
+---
+
+<header
+  id="site-header"
+  class="nav fixed inset-x-0 top-0 z-40 border-b border-transparent bg-white/85 backdrop-blur-md transition-[border-color,box-shadow] duration-300 data-[scrolled]:border-line data-[scrolled]:shadow-[0_1px_12px_rgba(13,27,42,0.05)]"
+>
+  <div class="wrap relative flex h-[var(--nav)] items-center justify-between gap-6">
+    <a
+      href="#conteudo"
+      class="absolute left-0 top-3 z-[60] -translate-y-24 rounded-lg bg-deep px-4 py-3 font-semibold text-white focus:translate-y-0"
+      >Pular para o conteúdo</a
+    >
+    <a href="#topo" class="flex items-center gap-2.5" aria-label="CM Equipamentos, voltar ao topo">
+      <Image src={logo} alt="" width={36} height={36} class="size-9" loading="eager" />
+      <span class="whitespace-nowrap font-display text-[1.05rem] font-extrabold tracking-tight text-ink">
+        CM <span class="font-semibold text-muted">Equipamentos</span>
+      </span>
+    </a>
+
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex items-center gap-8 text-[0.92rem] font-medium text-muted">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} class="transition-colors hover:text-ink">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="hidden sm:block">
+        <Button href={waLink(quoteMessage())} external size="sm">Solicitar orçamento</Button>
+      </div>
+      <button
+        type="button"
+        id="menu-toggle"
+        class="inline-flex size-11 items-center justify-center rounded-lg text-ink hover:bg-surface lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Abrir menu"
+      >
+        <span class="icon-open"><Icon name="menu" size={22} /></span>
+        <span class="icon-close hidden"><Icon name="close" size={22} /></span>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    aria-label="Menu"
+    class="hidden border-t border-line bg-white lg:hidden"
+  >
+    <ul class="wrap flex flex-col py-3">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} class="block py-3 font-display text-lg font-semibold text-ink hover:text-deep">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pb-2 pt-3">
+        <Button href={waLink(quoteMessage())} external class="w-full">Solicitar orçamento</Button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const toggle = document.getElementById('menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+
+  const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    menu.classList.toggle('hidden', !open);
+    toggle.querySelector('.icon-open')!.classList.toggle('hidden', open);
+    toggle.querySelector('.icon-close')!.classList.toggle('hidden', !open);
+  };
+
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (toggle.getAttribute('aria-expanded') === 'true' && !header.contains(e.target as Node)) setOpen(false);
+  });
+  header.addEventListener('focusout', (e) => {
+    const next = e.relatedTarget as Node | null;
+    if (next && !header.contains(next) && toggle.getAttribute('aria-expanded') === 'true') setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>

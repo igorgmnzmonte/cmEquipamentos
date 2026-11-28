@@ -1,0 +1,24 @@
+---
+import { testimonial } from '../data/content';
+---
+
+<section id="depoimento" class="bg-wash" aria-labelledby="depoimento-h">
+  <div class="wrap">
+    <h2 id="depoimento-h">Depoimento da {testimonial.author}, cliente em {testimonial.place}</h2>
+    <figure class="mt-[var(--head-gap)] flex flex-1 flex-col justify-center">
+      <svg viewBox="0 0 48 36" width="64" height="48" class="text-brand" aria-hidden="true" fill="currentColor">
+        <path
+          d="M0 36V22.5C0 9.9 6.6 2.4 19.8 0l1.8 4.5C14.4 6.6 10.8 10.8 10.5 17.1H19.5V36H0Zm28.5 0V22.5C28.5 9.9 35.1 2.4 48 0l1.8 4.5c-7.2 2.1-10.8 6.3-11.1 12.6H48V36H28.5Z"
+        ></path>
+      </svg>
+      <blockquote
+        class="mt-8 max-w-[22ch] font-display text-[clamp(2rem,3.4vw+0.6rem,3.6rem)] font-bold leading-[1.1] tracking-[-0.02em] text-ink"
+      >
+        {testimonial.quote}
+      </blockquote>
+      <figcaption class="mt-10 text-lg text-muted">
+        <span class="font-semibold text-ink">{testimonial.author}</span>, gráfica em {testimonial.place}
+      </figcaption>
+    </figure>
+  </div>
+</section>

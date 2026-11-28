@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import routerX from '../assets/RouterX.png';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import StatsBand from './StatsBand.astro';
+import { quoteMessage, waLink } from '../lib/whatsapp';
+import { site } from '../data/site';
+---
+
+<section id="topo" class="hero overflow-hidden" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text grid12 flex-1 items-start gap-y-10">
+      <div class="half-l lg:pr-8">
+        <p class="kicker">Router CNC, laser CO2 e laser fiber</p>
+        <h1 id="hero-h" class="mt-5">Pioneira na fabricação de router CNC no Nordeste.</h1>
+        <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted">
+          Fabricação própria em {site.address.city}-{site.address.state} desde {site.foundedYear}, com
+          instalação, treinamento e suporte de quem está perto.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <Button href={waLink(quoteMessage())} external>
+            Solicitar orçamento
+            <Icon name="arrow" size={18} />
+          </Button>
+          <Button href="#linhas" variant="secondary" class="max-sm:!hidden">Ver as linhas</Button>
+        </div>
+      </div>
+
+      <div class="half-r hero-stage relative overflow-hidden rounded-[1.25rem] bg-wash" data-enter-media>
+        <div class="stripe absolute -right-[10%] top-0 h-full w-[44%] bg-brand/85" aria-hidden="true"></div>
+        <div class="stripe absolute -right-[30%] top-0 h-full w-[22%] bg-deep/90" aria-hidden="true"></div>
+        <Image
+          src={routerX}
+          alt="CMRouter X 5.0, router CNC preta com detalhes em azul e mesa de MDF"
+          widths={[420, 684]}
+          sizes="(min-width: 1024px) 600px, 92vw"
+          loading="eager"
+          fetchpriority="high"
+          class="hero-img relative mx-auto block w-full max-w-[684px]"
+        />
+      </div>
+    </div>
+    <div class="strip mt-8 max-sm:hidden">
+      <StatsBand />
+    </div>
+  </div>
+</section>
+
+<style>
+  .stripe {
+    clip-path: polygon(38% 0, 100% 0, 62% 100%, 0 100%);
+  }
+  /* a peça original traz a tabela de medidas impressa embaixo: mostramos só a máquina */
+  .hero-img {
+    aspect-ratio: 684 / 600;
+    object-fit: cover;
+    object-position: top;
+  }
+  @media (max-width: 639px) {
+    .hero-img {
+      max-height: 30svh;
+      width: auto;
+      margin-inline: auto;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-stage {
+      height: min(100%, calc(100svh - var(--nav) - var(--hgap) - var(--hpadb) - 150px));
+    }
+    .hero-img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+    }
+  }
+</style>

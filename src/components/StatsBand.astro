@@ -1,0 +1,63 @@
+---
+import { stats } from '../data/stats';
+import { site } from '../data/site';
+import { yearsSince } from '../lib/years';
+
+const items = stats.map((s) => ({
+  ...s,
+  n: s.value === 'years' ? yearsSince(site.foundedYear) : s.value,
+  flag: import.meta.env.DEV && s.placeholder,
+}));
+---
+
+<dl class="grid grid-cols-2 border-t border-line lg:grid-cols-4" aria-label="A CM em números">
+  {
+    items.map((s, i) => (
+      <div
+        class:list={[
+          'stat-item relative flex flex-col py-5 lg:py-6',
+          i % 2 === 1 ? 'pl-5 lg:pl-6' : 'pr-5',
+          i % 2 === 1 && 'border-l border-line',
+          i === 2 && 'lg:border-l lg:pl-6',
+          i >= 2 && 'border-t border-line lg:border-t-0',
+          s.flag && 'is-placeholder',
+        ]}
+      >
+        <dt class="mt-1.5 text-sm leading-snug text-muted">{s.label}</dt>
+        <dd class="stat order-first font-display font-extrabold leading-none tracking-tight text-deep tabular">
+          {s.prefix}
+          <span data-founded={s.value === 'years' ? site.foundedYear : undefined} data-stat={s.value === 'years' ? 'years' : undefined}>
+            {s.n}
+          </span>
+          {s.suffix}
+        </dd>
+        {s.flag && <span class="placeholder-tag">exemplo</span>}
+      </div>
+    ))
+  }
+</dl>
+
+<script>
+  // O site é estático: recalcula os anos no navegador para não congelar no ano do build.
+  document.querySelectorAll<HTMLElement>('[data-founded]').forEach((el) => {
+    el.textContent = String(new Date().getFullYear() - Number(el.dataset.founded));
+  });
+</script>
+
+<style>
+  .is-placeholder {
+    outline: 2px dashed #e0a100;
+    outline-offset: -4px;
+  }
+  .placeholder-tag {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #6b4c00;
+    background: #fff4d1;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+  }
+</style>

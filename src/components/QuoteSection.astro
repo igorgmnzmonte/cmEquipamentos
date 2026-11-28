@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import factory from '../assets/factor.png';
+import Icon from './Icon.astro';
+import { allModels } from '../data/products';
+import { site } from '../data/site';
+import { quoteMessage, waLink } from '../lib/whatsapp';
+
+const fullAddress = `${site.address.street} — ${site.address.city}, ${site.address.state}`;
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${site.address.street}, ${site.address.city} - ${site.address.state}`,
+)}`;
+const label = 'text-sm font-semibold text-ink';
+---
+
+<section id="contato" class="contact bg-surface" aria-labelledby="contato-h">
+  <div class="wrap">
+    <h2 id="contato-h">Orçamento pelo WhatsApp</h2>
+
+    <div class="grid12 mt-[var(--head-gap)] flex-1 items-start gap-y-10">
+      <div class="half-l lg:pr-8">
+        <p class="max-w-md text-lg leading-relaxed text-muted">
+          Conte o que você produz e em qual material. Indicamos o modelo e enviamos a proposta com
+          todas as condições.
+        </p>
+        <dl class="mt-10 flex flex-col gap-6">
+          <div>
+            <dt class="flex items-center gap-2 text-sm text-muted">
+              <Icon name="whatsapp" size={16} class="text-deep" /> WhatsApp e telefone
+            </dt>
+            <dd>
+              <a
+                href={waLink(quoteMessage())}
+                target="_blank"
+                rel="noopener"
+                class="link font-display text-lg font-bold text-ink"
+              >
+                {site.phoneDisplay}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="flex items-center gap-2 text-sm text-muted">
+              <Icon name="pin" size={16} class="text-deep" /> Fábrica
+            </dt>
+            <dd class="font-display text-lg font-bold text-ink">{fullAddress}</dd>
+            <dd>
+              <a href={mapUrl} target="_blank" rel="noopener" class="link inline-flex min-h-11 items-center text-sm font-semibold text-deep">
+                Ver no mapa
+              </a>
+            </dd>
+          </div>
+        </dl>
+        <Image src={factory} alt="Ícone de fábrica da CM Equipamentos" width={133} height={142} class="mt-10" />
+      </div>
+
+      <form id="quote-form" class="half-r rounded-[1.25rem] border border-line bg-white p-6 sm:p-8">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="sm:col-span-2">
+            <span class={label}>Nome <span class="text-deep" aria-hidden="true">*</span></span>
+            <input
+              name="name"
+              required
+              pattern=".*\S.*"
+              title="Escreva seu nome"
+              autocomplete="name"
+              class="m-input"
+            />
+          </label>
+          <label>
+            <span class={label}>Empresa</span>
+            <input name="company" autocomplete="organization" class="m-input" />
+          </label>
+          <label>
+            <span class={label}>Cidade e estado</span>
+            <input name="city" autocomplete="address-level2" class="m-input" />
+          </label>
+          <label class="sm:col-span-2">
+            <span class={label}>Modelo de interesse</span>
+            <select name="model" class="m-input">
+              <option value="">Ainda não sei o modelo</option>
+              {allModels.map((m) => <option value={m}>{m}</option>)}
+            </select>
+          </label>
+          <label class="sm:col-span-2">
+            <span class={label}>O que você quer produzir</span>
+            <textarea name="message" rows="3" class="m-input"></textarea>
+          </label>
+        </div>
+        <button type="submit" class="btn btn--primary mt-6 w-full">
+          <Icon name="whatsapp" size={20} />
+          Enviar pelo WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { formMessage, waLink, type QuoteForm } from '../lib/whatsapp';
+  import { openWhatsApp } from '../lib/open-whatsapp';
+
+  const form = document.getElementById('quote-form') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) ?? '');
+    const f: QuoteForm = {
+      name: get('name'),
+      company: get('company'),
+      city: get('city'),
+      model: get('model'),
+      message: get('message'),
+    };
+    openWhatsApp(waLink(formMessage(f)), window);
+  });
+</script>

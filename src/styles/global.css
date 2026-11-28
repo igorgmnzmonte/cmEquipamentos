@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "@fontsource/archivo/600.css";
+@import "@fontsource/archivo/700.css";
+@import "@fontsource/archivo/800.css";
+@import "@fontsource-variable/inter/wght.css";
+
+@theme {
+  --color-surface: #F4F9FD;
+  --color-wash: #E3F2FC;
+  --color-brand: #1E9BE0;
+  --color-deep: #0A5A9C;
+  --color-ink: #0D1B2A;
+  --color-muted: #3A4A5A;
+  --color-line: #D6E6F2;
+  --color-whatsapp: #25D366;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ritmo de página do kit tasteskill (system.css), nas cores da CM: um .wrap para tudo,
+   cada seção com uma ou duas telas, o hero sozinho na primeira. */
+:root {
+  /* nomes que a camada de movimento do kit (public/assets/motion) lê */
+  --bg: #ffffff;
+  --ink: #0d1b2a;
+  --muted: #3a4a5a;
+  --accent: #1e9be0;
+  --action: #0a5a9c;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --nav: 72px;
+  --padt: 120px;
+  --padb: 72px;
+  --hgap: 48px;
+  --hpadb: 48px;
+  --bar: 0px;
+  --container: 1280px;
+  --gut: 80px;
+  --gutter: 24px;
+  --head-gap: 48px;
+
+  --t-h1: clamp(38px, 3.24vw + 25.4px, 72px);
+  --t-h2: clamp(30px, 1.72vw + 23.3px, 48px);
+  --t-h3: 22px;
+  --t-stat: clamp(28px, 0.952vw + 24.29px, 38px);
+}
+@media (max-width: 639px) {
+  :root { --nav: 64px; --padt: 96px; --padb: 48px; --hgap: 32px; --hpadb: 24px; --gut: 24px; --gutter: 12px; --head-gap: 32px; --bar: 72px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root { --gut: 48px; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-white font-sans text-ink;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--t-h1); line-height: 1.02; letter-spacing: -0.025em; font-weight: 800; }
+  h2 { font-size: var(--t-h2); line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; }
+  h3 { font-size: var(--t-h3); line-height: 1.25; letter-spacing: -0.01em; font-weight: 700; }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2 * var(--gut), var(--container));
+    margin-inline: auto;
+  }
+
+  main > section,
+  footer.closing {
+    position: relative;
+    box-sizing: border-box;
+    height: calc(var(--h, 1) * 100vh);
+    height: calc(var(--h, 1) * 100svh);
+    padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+  }
+  main > section > .wrap,
+  footer.closing > .wrap {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  /* o hero: exatamente a primeira tela, o cabeçalho fixo por cima */
+  main > section.hero {
+    padding: calc(var(--nav) + var(--hgap)) 0 var(--hpadb);
+  }
+
+  /* de 640 a 1279 e no celular a seção tem pelo menos suas telas e cresce com o conteúdo */
+  @media (max-width: 1279px) {
+    main > section,
+    footer.closing {
+      height: auto;
+      min-height: calc(var(--h, 1) * 100vh);
+      min-height: calc(var(--h, 1) * 100svh);
+    }
+  }
+  @media (max-width: 639px) {
+    main > section:not(.hero),
+    footer.closing {
+      min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
+    }
+  }
+  @media (max-width: 1279px) {
+    main > section > .wrap,
+    footer.closing > .wrap {
+      height: auto;
+      flex: 1 0 auto;
+    }
+    main > section,
+    footer.closing {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  .grid12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .grid12 > * { min-width: 0; grid-column: 1 / -1; }
+  @media (min-width: 1024px) {
+    .grid12 > .half-l { grid-column: 1 / span 6; }
+    .grid12 > .half-r { grid-column: 7 / span 6; }
+  }
+
+  .kicker {
+    @apply font-display text-[15px] font-semibold text-deep;
+  }
+  .stat { font-size: var(--t-stat); }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* botões: a forma é nossa, o passo e o aperto vêm da motion.css do kit (.btn) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg font-display font-semibold whitespace-nowrap;
+    height: 48px;
+    padding-inline: 24px;
+    font-size: 0.95rem;
+  }
+  .btn--sm { height: 44px; padding-inline: 16px; font-size: 0.875rem; }
+  .btn--primary { background: var(--action); color: #fff; }
+  .btn--secondary { background: #fff; color: var(--action); border: 1px solid var(--color-line); }
+
+  .m-input {
+    @apply mt-2 block w-full rounded-lg border border-line bg-white px-4 py-3 text-ink;
+  }
+  .m-input::placeholder { color: var(--muted); opacity: 1; }
+}

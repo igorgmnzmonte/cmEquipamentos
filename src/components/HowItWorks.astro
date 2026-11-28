@@ -1,0 +1,80 @@
+---
+import { steps } from '../data/content';
+import { quoteMessage } from '../lib/whatsapp';
+import Icon from './Icon.astro';
+---
+
+<section id="como-funciona" aria-labelledby="como-h">
+  <div class="wrap">
+    <h2 id="como-h">Compra em 4 passos, com instalação</h2>
+
+    <div class="grid12 mt-[var(--head-gap)] flex-1 items-start gap-y-10">
+      <ol class="half-l flex flex-col lg:pr-4">
+        {
+          steps.map((s, i) => (
+            <li class="border-t border-line py-4 first:border-t-0 first:pt-0" data-step={i + 1}>
+              <h3>
+                <span class="mr-2 text-deep tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                {s.title}
+              </h3>
+              <p class="mt-1 leading-relaxed text-muted">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <!-- o primeiro passo como ele aparece no celular do cliente: a mensagem pronta que o site envia -->
+      <div
+        class="half-r chat overflow-hidden rounded-[1.25rem] border border-line bg-[#efeae2]"
+        data-ui
+        role="img"
+        aria-label="Exemplo da mensagem de orçamento que o formulário do site abre no WhatsApp da CM Equipamentos"
+      >
+        <div class="flex items-center gap-3 bg-[#075e54] px-5 py-4 text-white">
+          <span class="inline-flex size-9 items-center justify-center rounded-full bg-white/15">
+            <Icon name="whatsapp" size={20} />
+          </span>
+          <div>
+            <p class="font-semibold leading-tight">CM Equipamentos</p>
+            <p class="text-xs text-white/80">Conta comercial</p>
+          </div>
+        </div>
+        <div class="flex min-h-[22rem] flex-col gap-3 px-5 py-6">
+          <p class="self-center rounded-md bg-white/80 px-3 py-1 text-xs text-[#3a4a5a]">Hoje</p>
+          <p class="bubble bubble--out">
+            {quoteMessage()}<br />Nome: Ana Souza<br />Cidade: Natal-RN<br />Modelo: CMRouter Force X<br />Mensagem:
+            Corte de MDF 18 mm para móveis planejados
+          </p>
+          <div class="mt-auto flex items-center gap-2" aria-hidden="true">
+            <span class="h-11 flex-1 rounded-full bg-white"></span>
+            <span class="inline-flex size-11 items-center justify-center rounded-full bg-[#00a884] text-white">
+              <Icon name="arrow" size={20} />
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bubble {
+    max-width: 85%;
+    border-radius: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #111b21;
+    box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  }
+  .bubble--out {
+    align-self: flex-end;
+    background: #d9fdd3;
+    border-top-right-radius: 0.2rem;
+  }
+  .bubble--in {
+    align-self: flex-start;
+    background: #fff;
+    border-top-left-radius: 0.2rem;
+  }
+</style>
