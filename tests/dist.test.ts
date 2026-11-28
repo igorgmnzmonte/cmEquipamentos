@@ -51,4 +51,14 @@ describe('página gerada', () => {
     expect(html).toContain('CMRouter Blue 1.0');
     expect(html).not.toContain('@cmequipamentos.com.br');
   });
+
+  it('SEO e favicon', () => {
+    expect(html).toMatch(/<meta name="description" content="[^"]{80,160}"/);
+    expect(html).toContain('property="og:image"');
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]!);
+    expect(ld['@type']).toBe('LocalBusiness');
+    expect(ld.address.addressLocality).toBe('Cabedelo');
+    expect(ld.telephone).toBe('+55 83 99801-2706');
+    expect(html).toContain('rel="icon"');
+  });
 });

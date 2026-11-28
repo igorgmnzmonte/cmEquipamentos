@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Seo from '../components/Seo.astro';
 
 interface Props {
   title: string;
@@ -17,7 +18,7 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#FFFFFF" />
-    <slot name="head" />
+    <Seo title={title} description={description} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
