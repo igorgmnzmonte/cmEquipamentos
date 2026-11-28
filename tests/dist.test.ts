@@ -40,4 +40,15 @@ describe('página gerada', () => {
     expect(html).toContain('Treinamento operacional');
     expect((html.match(/data-step=/g) ?? []).length).toBe(4);
   });
+
+  it('orçamento e rodapé', () => {
+    expect(html).toContain('id="contato"');
+    expect(html).toMatch(/<form[^>]*id="quote-form"/);
+    expect(html).toMatch(/name="name"[^>]*required|required[^>]*name="name"/);
+    expect(html).toContain('Av. Santa Isabel, 76');
+    expect(html).toContain('(83) 99801-2706');
+    expect(html).toContain('instagram.com/cm.equipamentos');
+    expect(html).toContain('CMRouter Blue 1.0');
+    expect(html).not.toContain('@cmequipamentos.com.br');
+  });
 });
