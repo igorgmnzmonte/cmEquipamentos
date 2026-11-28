@@ -99,3 +99,14 @@ describe('páginas de máquina', () => {
     }
   });
 });
+
+describe('página de fresas', () => {
+  it('8 cartões visíveis, filtro, WhatsApp por tipo e JSON-LD', () => {
+    const f = readDist('fresas/index.html');
+    expect((f.match(/<article[^>]*data-materiais=/g) ?? []).length).toBe(8);
+    expect(f).not.toMatch(/<article[^>]*data-materiais=[^>]*hidden/);
+    expect(f).toContain(encodeURIComponent('Olá! Vim pelo site e gostaria de consultar medidas e preço da fresa Compressão.'));
+    expect(f).toContain('aria-pressed="true"');
+    expect(f).toContain('"@type":"ItemList"');
+  });
+});
