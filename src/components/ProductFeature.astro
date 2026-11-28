@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { Product } from '../data/products';
 import Button from './Button.astro';
+import { href } from '../lib/base-path';
 import { quoteMessage, waLink } from '../lib/whatsapp';
 
 interface Props {
@@ -57,8 +58,9 @@ const titleId = `${product.id}-h`;
           )
         }
 
-        <div class="mt-8">
+        <div class="mt-8 flex flex-wrap gap-3">
           <Button href={waLink(quoteMessage(product.name))} external>Orçar a {product.short}</Button>
+          <Button href={href(`maquinas/${product.slug}/`)} variant="secondary">Ver ficha técnica</Button>
         </div>
       </div>
 

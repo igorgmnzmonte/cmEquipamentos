@@ -38,6 +38,12 @@ describe('página gerada', () => {
     for (const s of ['cmrouter-x', 'force-x', 'x-5-0-duo']) expect(html).toContain(`href="/maquinas/${s}/"`);
   });
 
+  it('home com fichas técnicas e destaque de fresas', () => {
+    expect(html).toContain('id="fresas"');
+    expect(html).toContain('Ver ficha técnica');
+    expect(html).toContain('Ver todas as fresas');
+  });
+
   it('sem vestígio de Blue, Laser ou Fiber', () => {
     expect(html).not.toMatch(/blue|laser|fiber/i);
   });

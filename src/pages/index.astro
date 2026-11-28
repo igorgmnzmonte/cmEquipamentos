@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import ProductFeature from '../components/ProductFeature.astro';
+import FresasTeaser from '../components/FresasTeaser.astro';
 import WhyCM from '../components/WhyCM.astro';
 import Testimonial from '../components/Testimonial.astro';
 import HowItWorks from '../components/HowItWorks.astro';
@@ -25,6 +26,7 @@ const [x, force, duo] = featuredRouters;
     <ProductFeature product={x!} />
     <ProductFeature product={force!} develop surface />
     <ProductFeature product={duo!} />
+    <FresasTeaser />
     <WhyCM />
     <Testimonial />
     <HowItWorks />
