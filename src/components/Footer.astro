@@ -61,7 +61,13 @@ const year = new Date().getFullYear();
   </div>
   <div class="border-t border-white/10">
     <p class="container-page py-6 text-sm text-[#8fa3b5]">
-      © {year} CM Equipamentos. Cabedelo, Paraíba.
+      © <span data-current-year>{year}</span> CM Equipamentos. Cabedelo, Paraíba.
     </p>
   </div>
 </footer>
+
+<script>
+  document.querySelectorAll('[data-current-year]').forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+</script>

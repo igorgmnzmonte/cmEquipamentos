@@ -28,7 +28,7 @@ const items = stats.map((s) => ({
           <dt class="mt-2 text-sm leading-snug text-muted md:text-[0.95rem]">{s.label}</dt>
           <dd class="order-first font-display text-[2.4rem] font-extrabold leading-none tracking-tight text-deep tabular md:text-[3.25rem]">
             {s.prefix}
-            <span data-count={s.n}>{s.n}</span>
+            <span data-founded={s.value === 'years' ? site.foundedYear : undefined} data-count={s.n}>{s.n}</span>
             {s.suffix && <span class="text-[0.55em] font-bold text-brand">{s.suffix}</span>}
           </dd>
           {s.flag && <span class="placeholder-tag">exemplo</span>}
@@ -39,6 +39,12 @@ const items = stats.map((s) => ({
 </section>
 
 <script>
+  // O site é estático: recalcula os anos no navegador para não congelar no ano do build.
+  document.querySelectorAll<HTMLElement>('[data-founded]').forEach((el) => {
+    const n = new Date().getFullYear() - Number(el.dataset.founded);
+    el.dataset.count = String(n);
+    el.textContent = String(n);
+  });
   const nums = document.querySelectorAll<HTMLElement>('[data-count]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {

@@ -15,7 +15,7 @@ const ld = {
   '@type': 'LocalBusiness',
   name: site.name,
   description,
-  url: site.url,
+  url: Astro.site?.href ?? site.url,
   image: ogImage,
   logo: new URL('/apple-touch-icon.png', Astro.site ?? site.url).href,
   telephone: site.phoneIntl,

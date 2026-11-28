@@ -61,4 +61,10 @@ describe('página gerada', () => {
     expect(ld.telephone).toBe('+55 83 99801-2706');
     expect(html).toContain('rel="icon"');
   });
+
+  it('anos e © recalculados no navegador', () => {
+    expect(html).toMatch(/data-stat="years"[^>]*>|data-founded="2017"/);
+    expect(html).toMatch(/<span[^>]*data-founded="2017"[^>]*data-count=/);
+    expect(html).toMatch(/data-current-year/);
+  });
 });

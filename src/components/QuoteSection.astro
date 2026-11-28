@@ -111,6 +111,7 @@ const label = 'text-sm font-semibold text-ink';
 
 <script>
   import { formMessage, waLink, type QuoteForm } from '../lib/whatsapp';
+  import { openWhatsApp } from '../lib/open-whatsapp';
 
   const form = document.getElementById('quote-form') as HTMLFormElement;
   form.addEventListener('submit', (e) => {
@@ -124,6 +125,6 @@ const label = 'text-sm font-semibold text-ink';
       model: get('model'),
       message: get('message'),
     };
-    window.open(waLink(formMessage(f)), '_blank', 'noopener');
+    openWhatsApp(waLink(formMessage(f)), window);
   });
 </script>
