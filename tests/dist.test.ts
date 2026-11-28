@@ -32,4 +32,12 @@ describe('página gerada', () => {
     expect(html).toMatch(/data-count="9"/);
     expect(html).not.toContain('is-placeholder');
   });
+
+  it('diferenciais, depoimento e como funciona', () => {
+    expect(html).toContain('id="diferenciais"');
+    expect(html).toContain('id="como-funciona"');
+    expect(html).toContain('Nova Print');
+    expect(html).toContain('Treinamento operacional');
+    expect((html.match(/data-step=/g) ?? []).length).toBe(4);
+  });
 });
