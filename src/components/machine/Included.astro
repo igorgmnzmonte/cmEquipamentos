@@ -1,0 +1,79 @@
+---
+import type { Product } from '../../data/products';
+import { included } from '../../data/content';
+import Icon, { type IconName } from '../Icon.astro';
+import { href } from '../../lib/base-path';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const icons: IconName[] = ['wrench', 'training', 'shield'];
+const items = included.map((it, i) => ({ ...it, icon: icons[i] ?? 'check' }));
+---
+
+<section class="included text-white" aria-labelledby="inclui-h">
+  <div class="inc-ground" aria-hidden="true"></div>
+  <div class="wrap justify-center">
+    <div class="grid12 gap-y-6">
+      <div class="half-l">
+        <h2 id="inclui-h" class="!text-white">O que acompanha a {product.short}</h2>
+      </div>
+      <div class="half-r flex flex-col items-start gap-5 lg:pl-10 lg:pt-3">
+        <p class="max-w-md text-lg leading-relaxed text-[#d6ebfa]">
+          A máquina chega instalada, com o operador treinado e a garantia da fábrica.
+        </p>
+        <a href={href('/#diferenciais')} class="inc-link inline-flex min-h-11 items-center gap-2 font-display font-semibold">
+          Ver os diferenciais da CM
+          <Icon name="arrow" size={18} />
+        </a>
+      </div>
+    </div>
+
+    <ol class="inc-list mt-[calc(var(--head-gap)*1.5)] grid gap-y-10 md:grid-cols-3 md:gap-x-[var(--gutter)]">
+      {
+        items.map((it, i) => (
+          <li class="inc-item">
+            <div class="flex items-center justify-between">
+              <Icon name={it.icon} size={32} class="text-[#bfe3fa]" />
+              <span class="font-display text-sm font-semibold tabular text-[#9fd3f5]">0{i + 1}</span>
+            </div>
+            <h3 class="mt-10 !text-white">{it.title}</h3>
+            <p class="mt-3 max-w-sm leading-relaxed text-[#d6ebfa]">{it.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .included {
+    background-color: #084a82;
+  }
+  /* a diagonal do logo atravessa o fundo, atrás do título */
+  .inc-ground {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-image:
+      linear-gradient(115deg, transparent 0 58%, rgb(30 155 224 / 0.38) 58% 70%, transparent 70%),
+      linear-gradient(115deg, transparent 0 73%, rgb(30 155 224 / 0.18) 73% 77%, transparent 77%);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: top;
+  }
+  .inc-item {
+    border-top: 1px solid rgb(191 227 250 / 0.35);
+    padding-top: 1.5rem;
+  }
+  .inc-link {
+    color: #fff;
+    border-bottom: 1px solid rgb(255 255 255 / 0.4);
+  }
+  .inc-link:hover {
+    border-bottom-color: #fff;
+  }
+</style>

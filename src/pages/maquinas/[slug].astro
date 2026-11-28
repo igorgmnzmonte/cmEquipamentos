@@ -1,0 +1,53 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import MachineHero from '../../components/machine/MachineHero.astro';
+import SpecSheet from '../../components/machine/SpecSheet.astro';
+import Included from '../../components/machine/Included.astro';
+import Compare from '../../components/machine/Compare.astro';
+import QuoteSection from '../../components/QuoteSection.astro';
+import Footer from '../../components/Footer.astro';
+import WhatsAppFloat from '../../components/WhatsAppFloat.astro';
+import { featuredRouters, type Product } from '../../data/products';
+import { site } from '../../data/site';
+
+export const getStaticPaths = (() =>
+  featuredRouters.map((product) => ({ params: { slug: product.slug }, props: { product } }))) satisfies GetStaticPaths;
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const origin = Astro.site ?? site.url;
+
+const title = `${product.name}: router CNC — CM Equipamentos`;
+const description = product.description;
+
+const ldImage = await getImage({ src: product.image, format: 'webp', width: product.image.width });
+const maker = { '@type': 'Organization', name: site.name, url: new URL(import.meta.env.BASE_URL, origin).href };
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  description: product.description,
+  image: new URL(ldImage.src, origin).href,
+  brand: { '@type': 'Brand', name: site.name },
+  manufacturer: maker,
+};
+---
+
+<BaseLayout title={title} description={description} ld={ld}>
+  <Header />
+  <main id="conteudo">
+    <MachineHero product={product} />
+    <SpecSheet product={product} />
+    <Included product={product} />
+    <Compare current={product} />
+    <QuoteSection model={product.name} />
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+</BaseLayout>

@@ -1,0 +1,184 @@
+---
+import { Image } from 'astro:assets';
+import type { Product } from '../../data/products';
+import routerX from '../../assets/RouterX.png';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+// segunda foto só existe para a linha X (a peça traz a tabela de medidas impressa embaixo: recortamos)
+const photo =
+  product.slug === 'cmrouter-x'
+    ? { src: routerX, alt: 'CMRouter X 5.0 vista de frente, com a mesa de MDF e o painel de comando' }
+    : undefined;
+const sizes = product.sizes ?? [];
+const apps = product.applications;
+---
+
+<section id="ficha" class="spec" aria-labelledby="ficha-h">
+  <div class="wrap justify-center">
+    <h2 id="ficha-h">Ficha técnica</h2>
+
+    <div class="grid12 mt-[var(--head-gap)] items-start gap-y-12">
+      {
+        product.specs.length > 0 && (
+          <dl class="half-l spec-list">
+            {product.specs.map((s) => (
+              <div class="spec-row">
+                <dt class="text-[15px] text-muted">{s.label}</dt>
+                <dd class="spec-value font-display font-extrabold text-ink tabular">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+
+      {
+        photo ? (
+          <div class="half-r spec-photo m-zoom">
+            <Image src={photo.src} alt={photo.alt} widths={[480, photo.src.width]} sizes="(min-width: 1024px) 600px, 92vw" class="spec-photo-img" />
+          </div>
+        ) : (
+          apps.length > 0 && (
+            <div class="half-r lg:pl-10">
+              <h3>Aplicações</h3>
+              <ul class="apps mt-5">
+                {apps.map((a) => (
+                  <li>{a}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        )
+      }
+
+      {
+        sizes.length > 0 && (
+          <div class:list={['sizes', photo && apps.length > 0 ? 'lg:[grid-column:1/span_8]' : undefined]}>
+            <h3>Mesas</h3>
+            <table class="mt-5 w-full text-left">
+              <caption class="sr-only">Tamanhos de mesa da {product.name}, em área útil</caption>
+              <thead class="sr-only">
+                <tr>
+                  <th scope="col">Modelo</th>
+                  <th scope="col">Área útil</th>
+                </tr>
+              </thead>
+              <tbody class="sizes-grid">
+                {sizes.map((z) => (
+                  <tr class="size-cell">
+                    <th scope="row" class="font-display text-lg font-bold text-deep">{z.model}</th>
+                    <td class="size-area font-display font-extrabold text-ink tabular">{z.area}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="mt-3 text-sm text-muted">Medidas em área útil.</p>
+          </div>
+        )
+      }
+
+      {
+        photo && apps.length > 0 && (
+          <div class:list={[sizes.length > 0 ? 'lg:[grid-column:9/span_4]' : 'lg:[grid-column:1/span_6]']}>
+            <h3>Aplicações</h3>
+            <ul class="apps mt-5">
+              {apps.map((a) => (
+                <li>{a}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .spec-list {
+    border-top: 2px solid var(--color-ink);
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 0.8fr) 2fr;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1.6rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .spec-value {
+    font-size: clamp(1.5rem, 1.1vw + 1.1rem, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .apps {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-line);
+  }
+  .apps li {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  /* o marcador é um traço da diagonal do logo */
+  .apps li::before {
+    content: '';
+    flex: none;
+    width: 0.65rem;
+    height: 1.1rem;
+    background: var(--color-brand);
+    clip-path: polygon(55% 0, 100% 0, 45% 100%, 0 100%);
+  }
+
+  .sizes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--gutter);
+  }
+  .size-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.25rem 1.25rem 1.4rem;
+    border-radius: 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+  }
+  .size-area {
+    white-space: nowrap;
+    font-size: clamp(1.2rem, 0.9vw + 0.75rem, 1.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .spec-photo {
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+  }
+  /* só a máquina: a peça original tem a tabela de medidas impressa na parte de baixo */
+  .spec-photo-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 684 / 600;
+    object-fit: cover;
+    object-position: top;
+  }
+  @media (max-width: 639px) {
+    .spec-row {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+      padding-block: 1rem;
+    }
+  }
+</style>

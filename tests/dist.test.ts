@@ -29,7 +29,8 @@ describe('página gerada', () => {
       encodeURIComponent('Olá! Vim pelo site e gostaria de um orçamento da CMRouter Force X.'),
     );
     expect(html).toMatch(/data-founded="2017" data-stat="years"/);
-    expect(html).not.toContain('is-placeholder');
+    // a regra CSS pode vir embutida na página; o que não pode é um elemento marcado como exemplo
+    expect(html).not.toMatch(/class="[^"]*is-placeholder/);
   });
 
   it('navegação para fresas e páginas das máquinas', () => {
@@ -72,5 +73,20 @@ describe('página gerada', () => {
   it('anos e © recalculados no navegador', () => {
     expect(html).toMatch(/data-founded="2017"/);
     expect(html).toMatch(/data-current-year/);
+  });
+});
+
+describe('páginas de máquina', () => {
+  it('ficha técnica, comparação, formulário e JSON-LD', () => {
+    const p = readDist('maquinas/force-x/index.html');
+    expect(p).toContain('<h1');
+    expect(p).toContain('CMRouter Force X');
+    expect(p).toContain('Easy Servo 120 kg');
+    expect(p).toMatch(/<option[^>]*value="CMRouter Force X"[^>]*selected/);
+    expect(p).toContain('"@type":"Product"');
+    expect(p).toContain('"@type":"BreadcrumbList"');
+    expect(p).toContain('href="/#diferenciais"');
+    expect(readDist('maquinas/cmrouter-x/index.html')).toContain('5000 × 1850 mm');
+    expect(readDist('maquinas/x-5-0-duo/index.html')).toContain('2 × 3 CV');
   });
 });

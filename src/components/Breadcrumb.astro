@@ -9,18 +9,22 @@ interface Props {
 const { items } = Astro.props;
 const origin = Astro.site ?? site.url;
 const last = items.length - 1;
+// a página atual usa a própria URL; um item intermediário sem página não leva `item`
 const urlOf = (item: { path?: string }, i: number) =>
-  i === last || item.path === undefined ? Astro.url.pathname : href(item.path);
+  i === last ? Astro.url.pathname : item.path === undefined ? undefined : href(item.path);
 
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: items.map((item, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    name: item.label,
-    item: new URL(urlOf(item, i), origin).href,
-  })),
+  itemListElement: items.map((item, i) => {
+    const url = urlOf(item, i);
+    return {
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.label,
+      ...(url === undefined ? {} : { item: new URL(url, origin).href }),
+    };
+  }),
 };
 ---
 
