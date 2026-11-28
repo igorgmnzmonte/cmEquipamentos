@@ -11,32 +11,27 @@ const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#FFFFFF" />
+    <meta name="page-type" content="product" />
+    <meta name="site-kind" content="other" />
     <Seo title={title} description={description} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- camada de movimento e momentos do kit tasteskill, copiados sem alteração em public/assets -->
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <link rel="modulepreload" href="/assets/moments/moments.js" />
+    <link rel="modulepreload" href="/assets/moments/lib.js" />
+    <link rel="modulepreload" href="/assets/moments/picture-develops/moment.js" />
   </head>
   <body>
     <slot />
-    <script>
-      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) {
-              e.target.classList.add('is-visible');
-              io.unobserve(e.target);
-            }
-          }
-        },
-        { rootMargin: '0px 0px -8% 0px' },
-      );
-      els.forEach((el) => io.observe(el));
-    </script>
+    <script is:inline type="module" src="/assets/motion/motion.js"></script>
+    <script is:inline type="module" src="/assets/moments/moments.js"></script>
   </body>
 </html>

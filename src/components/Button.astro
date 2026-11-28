@@ -8,19 +8,11 @@ interface Props {
 }
 
 const { href, variant = 'primary', external = false, size = 'md', class: className } = Astro.props;
-
-const base =
-  'group inline-flex whitespace-nowrap items-center justify-center gap-2 rounded-lg font-display font-semibold tracking-[0.01em] transition-[background-color,border-color,color,transform] duration-200 active:translate-y-px';
-const sizes = { md: 'h-12 px-6 text-[0.95rem]', sm: 'h-10 px-4 text-sm' };
-const variants = {
-  primary: 'bg-deep text-white hover:bg-[#084a82]',
-  secondary: 'border border-line bg-white text-deep hover:border-brand hover:bg-surface',
-};
 ---
 
 <a
   href={href}
-  class:list={[base, sizes[size], variants[variant], className]}
+  class:list={['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', className]}
   {...external ? { target: '_blank', rel: 'noopener' } : {}}
 >
   <slot />

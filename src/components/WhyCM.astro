@@ -1,56 +1,43 @@
 ---
 import { reasons } from '../data/content';
 import Icon, { type IconName } from './Icon.astro';
-import SectionHeading from './SectionHeading.astro';
 
 const icons: IconName[] = ['factory', 'beam', 'shield', 'training', 'wrench', 'headset'];
 const [lead, ...rest] = reasons.map((r, i) => ({ ...r, icon: icons[i]! }));
 ---
 
-<section id="diferenciais" class="bg-surface py-20 md:py-28" aria-labelledby="diferenciais-title">
-  <div class="container-page grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-    <div class="flex flex-col gap-10">
-      <SectionHeading
-        eyebrow="Por que a CM"
-        title="Mais que uma máquina: uma fábrica do seu lado."
-        id="diferenciais-title"
-      />
-      <div
-        class="relative overflow-hidden rounded-[1.5rem] bg-deep p-8 text-white md:p-10"
-        data-reveal
-      >
-        <div class="stripe absolute -right-16 top-0 h-full w-40 bg-brand/40" aria-hidden="true">
-        </div>
-        <Icon name={lead!.icon} size={36} class="relative text-[#9fd6f6]" />
-        <h3 class="relative mt-6 text-2xl font-extrabold text-white md:text-[1.75rem]">
-          {lead!.title}
-        </h3>
-        <p class="relative mt-3 max-w-md leading-relaxed text-[#d6ebfa]">{lead!.text}</p>
-      </div>
-    </div>
+<section id="diferenciais" class="bg-surface" aria-labelledby="diferenciais-h">
+  <div class="wrap">
+    <h2 id="diferenciais-h">Fábrica própria em Cabedelo, com suporte local</h2>
 
-    <ul class="grid content-center gap-x-10 sm:grid-cols-2">
-      {
-        rest.map((r, i) => (
-          <li
-            class="border-t border-line py-7"
-            data-reveal
-            style={`--reveal-delay:${i * 60}ms`}
-          >
-            <span class="inline-flex size-11 items-center justify-center rounded-xl bg-white text-brand ring-1 ring-line">
-              <Icon name={r.icon} size={22} />
-            </span>
-            <h3 class="mt-4 text-lg font-bold">{r.title}</h3>
-            <p class="mt-2 leading-relaxed text-muted">{r.text}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="grid12 mt-[var(--head-gap)] flex-1 gap-y-6">
+      <div class="lead-panel half-l relative flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-[1.25rem] p-8 text-white md:p-10">
+        <Icon name={lead!.icon} size={44} class="relative text-[#bfe3fa]" />
+        <h3 class="relative mt-auto pt-16 text-white">{lead!.title}</h3>
+        <p class="relative mt-3 max-w-md text-lg leading-relaxed text-white">{lead!.text}</p>
+      </div>
+
+      <ul class="half-r flex flex-col">
+        {
+          rest.map((r) => (
+            <li class="border-t border-line py-4 first:border-t-0 first:pt-0">
+              <h3 class="flex items-center gap-2.5">
+                <Icon name={r.icon} size={20} class="shrink-0 text-deep" />
+                {r.title}
+              </h3>
+              <p class="mt-1 text-[15px] leading-relaxed text-muted">{r.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </section>
 
 <style>
-  .stripe {
-    clip-path: polygon(45% 0, 100% 0, 55% 100%, 0 100%);
+  /* a faixa diagonal do logo, desenhada no próprio fundo do painel */
+  .lead-panel {
+    background-color: #084a82;
+    background-image: linear-gradient(105deg, transparent 0 68%, rgb(30 155 224 / 0.45) 68% 80%, transparent 80%);
   }
 </style>

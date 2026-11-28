@@ -1,33 +1,80 @@
 ---
 import { steps } from '../data/content';
-import SectionHeading from './SectionHeading.astro';
+import { quoteMessage } from '../lib/whatsapp';
+import Icon from './Icon.astro';
 ---
 
-<section id="como-funciona" class="bg-wash py-20 md:py-28" aria-labelledby="como-title">
-  <div class="container-page">
-    <SectionHeading eyebrow="Como funciona" title="Do primeiro contato à máquina produzindo." id="como-title" />
+<section id="como-funciona" aria-labelledby="como-h">
+  <div class="wrap">
+    <h2 id="como-h">Compra em 4 passos, com instalação</h2>
 
-    <ol class="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
-      <span
-        class="absolute left-[1.375rem] top-2 h-[calc(100%-1rem)] w-px bg-brand/30 md:left-0 md:top-[1.375rem] md:h-px md:w-full"
-        aria-hidden="true"
-      ></span>
-      {
-        steps.map((s, i) => (
-          <li
-            class="relative pl-16 md:pl-0"
-            data-step={i + 1}
-            data-reveal
-            style={`--reveal-delay:${i * 90}ms`}
-          >
-            <span class="absolute left-0 top-0 inline-flex size-11 items-center justify-center rounded-full bg-deep font-display text-sm font-bold text-white ring-8 ring-wash md:relative">
-              {String(i + 1).padStart(2, '0')}
+    <div class="grid12 mt-[var(--head-gap)] flex-1 items-start gap-y-10">
+      <ol class="half-l flex flex-col lg:pr-4">
+        {
+          steps.map((s, i) => (
+            <li class="border-t border-line py-4 first:border-t-0 first:pt-0" data-step={i + 1}>
+              <h3>
+                <span class="mr-2 text-deep tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                {s.title}
+              </h3>
+              <p class="mt-1 leading-relaxed text-muted">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <!-- o primeiro passo como ele aparece no celular do cliente: a mensagem pronta que o site envia -->
+      <div
+        class="half-r chat overflow-hidden rounded-[1.25rem] border border-line bg-[#efeae2]"
+        data-ui
+        role="img"
+        aria-label="Exemplo da mensagem de orçamento que o formulário do site abre no WhatsApp da CM Equipamentos"
+      >
+        <div class="flex items-center gap-3 bg-[#075e54] px-5 py-4 text-white">
+          <span class="inline-flex size-9 items-center justify-center rounded-full bg-white/15">
+            <Icon name="whatsapp" size={20} />
+          </span>
+          <div>
+            <p class="font-semibold leading-tight">CM Equipamentos</p>
+            <p class="text-xs text-white/80">Conta comercial</p>
+          </div>
+        </div>
+        <div class="flex min-h-[22rem] flex-col gap-3 px-5 py-6">
+          <p class="self-center rounded-md bg-white/80 px-3 py-1 text-xs text-[#3a4a5a]">Hoje</p>
+          <p class="bubble bubble--out">
+            {quoteMessage()}<br />Nome: Ana Souza<br />Cidade: Natal-RN<br />Modelo: CMRouter Force X<br />Mensagem:
+            Corte de MDF 18 mm para móveis planejados
+          </p>
+          <div class="mt-auto flex items-center gap-2" aria-hidden="true">
+            <span class="h-11 flex-1 rounded-full bg-white"></span>
+            <span class="inline-flex size-11 items-center justify-center rounded-full bg-[#00a884] text-white">
+              <Icon name="arrow" size={20} />
             </span>
-            <h3 class="text-xl font-bold md:mt-6">{s.title}</h3>
-            <p class="mt-2 leading-relaxed text-muted">{s.text}</p>
-          </li>
-        ))
-      }
-    </ol>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<style>
+  .bubble {
+    max-width: 85%;
+    border-radius: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #111b21;
+    box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  }
+  .bubble--out {
+    align-self: flex-end;
+    background: #d9fdd3;
+    border-top-right-radius: 0.2rem;
+  }
+  .bubble--in {
+    align-self: flex-start;
+    background: #fff;
+    border-top-left-radius: 0.2rem;
+  }
+</style>

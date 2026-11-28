@@ -15,9 +15,14 @@ const links = [
 
 <header
   id="site-header"
-  class="fixed inset-x-0 top-0 z-40 border-b border-transparent bg-white/85 backdrop-blur-md transition-[border-color,box-shadow] duration-300 data-[scrolled]:border-line data-[scrolled]:shadow-[0_1px_12px_rgba(13,27,42,0.05)]"
+  class="nav fixed inset-x-0 top-0 z-40 border-b border-transparent bg-white/85 backdrop-blur-md transition-[border-color,box-shadow] duration-300 data-[scrolled]:border-line data-[scrolled]:shadow-[0_1px_12px_rgba(13,27,42,0.05)]"
 >
-  <div class="container-page flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
+  <div class="wrap relative flex h-[var(--nav)] items-center justify-between gap-6">
+    <a
+      href="#conteudo"
+      class="absolute left-0 top-3 z-[60] -translate-y-24 rounded-lg bg-deep px-4 py-3 font-semibold text-white focus:translate-y-0"
+      >Pular para o conteúdo</a
+    >
     <a href="#topo" class="flex items-center gap-2.5" aria-label="CM Equipamentos, voltar ao topo">
       <Image src={logo} alt="" width={36} height={36} class="size-9" loading="eager" />
       <span class="whitespace-nowrap font-display text-[1.05rem] font-extrabold tracking-tight text-ink">
@@ -25,7 +30,7 @@ const links = [
       </span>
     </a>
 
-    <nav aria-label="Principal" class="hidden md:block">
+    <nav aria-label="Principal" class="hidden lg:block">
       <ul class="flex items-center gap-8 text-[0.92rem] font-medium text-muted">
         {
           links.map((l) => (
@@ -46,7 +51,7 @@ const links = [
       <button
         type="button"
         id="menu-toggle"
-        class="inline-flex size-10 items-center justify-center rounded-lg text-ink hover:bg-surface md:hidden"
+        class="inline-flex size-11 items-center justify-center rounded-lg text-ink hover:bg-surface lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Abrir menu"
@@ -60,13 +65,13 @@ const links = [
   <nav
     id="mobile-menu"
     aria-label="Menu"
-    class="hidden border-t border-line bg-white md:hidden"
+    class="hidden border-t border-line bg-white lg:hidden"
   >
-    <ul class="container-page flex flex-col py-3">
+    <ul class="wrap flex flex-col py-3">
       {
         links.map((l) => (
           <li>
-            <a href={l.href} class="block py-3 font-display text-lg font-semibold text-ink">
+            <a href={l.href} class="block py-3 font-display text-lg font-semibold text-ink hover:text-deep">
               {l.label}
             </a>
           </li>
@@ -99,6 +104,13 @@ const links = [
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (toggle.getAttribute('aria-expanded') === 'true' && !header.contains(e.target as Node)) setOpen(false);
+  });
+  header.addEventListener('focusout', (e) => {
+    const next = e.relatedTarget as Node | null;
+    if (next && !header.contains(next) && toggle.getAttribute('aria-expanded') === 'true') setOpen(false);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {

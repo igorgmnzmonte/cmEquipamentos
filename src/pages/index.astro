@@ -2,9 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import StatsBand from '../components/StatsBand.astro';
-import ProductLines from '../components/ProductLines.astro';
-import TableSizes from '../components/TableSizes.astro';
+import ProductFeature from '../components/ProductFeature.astro';
 import Machines from '../components/Machines.astro';
 import WhyCM from '../components/WhyCM.astro';
 import Testimonial from '../components/Testimonial.astro';
@@ -12,19 +10,23 @@ import HowItWorks from '../components/HowItWorks.astro';
 import QuoteSection from '../components/QuoteSection.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { featuredRouters } from '../data/products';
+import { site } from '../data/site';
 
 const title = 'CM Equipamentos — Router CNC no Nordeste';
-const description =
-  'Fabricante de router CNC, laser CO2 e laser fiber em Cabedelo-PB desde 2017. Instalação, treinamento e suporte em todo o Nordeste.';
+const description = `Fabricante de router CNC, laser CO2 e laser fiber em Cabedelo-PB desde ${site.foundedYear}. Instalação, treinamento e suporte em todo o Nordeste.`;
+const [x, force, duo, blue] = featuredRouters;
 ---
 
 <BaseLayout title={title} description={description}>
+  <!-- tasteskill: kind product · paleta do cliente (logo azul) · Archivo + Inter · soft · solid · momento picture-develops na Force X -->
   <Header />
-  <main>
+  <main id="conteudo">
     <Hero />
-    <StatsBand />
-    <ProductLines />
-    <TableSizes />
+    <ProductFeature product={x!} />
+    <ProductFeature product={force!} develop surface />
+    <ProductFeature product={duo!} />
+    <ProductFeature product={blue!} surface />
     <Machines />
     <WhyCM />
     <Testimonial />

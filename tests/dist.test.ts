@@ -29,7 +29,7 @@ describe('página gerada', () => {
     expect(html).toContain(
       encodeURIComponent('Olá! Vim pelo site e gostaria de um orçamento da CMRouter Force X.'),
     );
-    expect(html).toMatch(/data-count="9"/);
+    expect(html).toMatch(/data-founded="2017" data-stat="years"/);
     expect(html).not.toContain('is-placeholder');
   });
 
@@ -63,8 +63,7 @@ describe('página gerada', () => {
   });
 
   it('anos e © recalculados no navegador', () => {
-    expect(html).toMatch(/data-stat="years"[^>]*>|data-founded="2017"/);
-    expect(html).toMatch(/<span[^>]*data-founded="2017"[^>]*data-count=/);
+    expect(html).toMatch(/data-founded="2017"/);
     expect(html).toMatch(/data-current-year/);
   });
 });

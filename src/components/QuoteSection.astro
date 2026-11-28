@@ -1,6 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import factory from '../assets/factor.png';
 import Icon from './Icon.astro';
-import SectionHeading from './SectionHeading.astro';
 import { allModels } from '../data/products';
 import { site } from '../data/site';
 import { quoteMessage, waLink } from '../lib/whatsapp';
@@ -9,103 +10,89 @@ const fullAddress = `${site.address.street} — ${site.address.city}, ${site.add
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   `${site.address.street}, ${site.address.city} - ${site.address.state}`,
 )}`;
-
-const field =
-  'mt-2 block w-full rounded-lg border border-line bg-white px-4 py-3 text-ink placeholder:text-muted/60 transition-colors focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15';
 const label = 'text-sm font-semibold text-ink';
 ---
 
-<section id="contato" class="py-20 md:py-28" aria-labelledby="contato-title">
-  <div class="container-page grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-    <div>
-      <SectionHeading eyebrow="Orçamento" title="Vamos encontrar a máquina certa para você." id="contato-title">
-        Conte o que você produz. Respondemos pelo WhatsApp com a indicação do modelo e uma
-        proposta completa.
-      </SectionHeading>
+<section id="contato" class="contact bg-surface" aria-labelledby="contato-h">
+  <div class="wrap">
+    <h2 id="contato-h">Orçamento pelo WhatsApp</h2>
 
-      <ul class="mt-10 flex flex-col gap-6" data-reveal>
-        <li class="flex gap-4">
-          <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-wash text-deep">
-            <Icon name="whatsapp" size={22} />
-          </span>
+    <div class="grid12 mt-[var(--head-gap)] flex-1 items-start gap-y-10">
+      <div class="half-l lg:pr-8">
+        <p class="max-w-md text-lg leading-relaxed text-muted">
+          Conte o que você produz e em qual material. Indicamos o modelo e enviamos a proposta com
+          todas as condições.
+        </p>
+        <dl class="mt-10 flex flex-col gap-6">
           <div>
-            <p class="text-sm text-muted">WhatsApp e telefone</p>
-            <a
-              href={waLink(quoteMessage())}
-              target="_blank"
-              rel="noopener"
-              class="font-display text-lg font-bold text-ink hover:text-deep"
-            >
-              {site.phoneDisplay}
-            </a>
+            <dt class="flex items-center gap-2 text-sm text-muted">
+              <Icon name="whatsapp" size={16} class="text-deep" /> WhatsApp e telefone
+            </dt>
+            <dd>
+              <a
+                href={waLink(quoteMessage())}
+                target="_blank"
+                rel="noopener"
+                class="link font-display text-lg font-bold text-ink"
+              >
+                {site.phoneDisplay}
+              </a>
+            </dd>
           </div>
-        </li>
-        <li class="flex gap-4">
-          <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-wash text-deep">
-            <Icon name="pin" size={22} />
-          </span>
           <div>
-            <p class="text-sm text-muted">Fábrica</p>
-            <p class="font-display text-lg font-bold text-ink">{fullAddress}</p>
-            <a
-              href={mapUrl}
-              target="_blank"
-              rel="noopener"
-              class="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-deep hover:underline"
-            >
-              Ver no mapa <Icon name="arrow" size={14} />
-            </a>
+            <dt class="flex items-center gap-2 text-sm text-muted">
+              <Icon name="pin" size={16} class="text-deep" /> Fábrica
+            </dt>
+            <dd class="font-display text-lg font-bold text-ink">{fullAddress}</dd>
+            <dd>
+              <a href={mapUrl} target="_blank" rel="noopener" class="link inline-block py-2 text-sm font-semibold text-deep">
+                Ver no mapa
+              </a>
+            </dd>
           </div>
-        </li>
-      </ul>
-    </div>
-
-    <form
-      id="quote-form"
-      class="rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8 md:p-10"
-      data-reveal
-      style="--reveal-delay:100ms"
-    >
-      <div class="grid gap-5 sm:grid-cols-2">
-        <label class="sm:col-span-2">
-          <span class={label}>Nome <span class="text-deep" aria-hidden="true">*</span></span>
-          <input name="name" required autocomplete="name" class={field} placeholder="Seu nome" />
-        </label>
-        <label>
-          <span class={label}>Empresa</span>
-          <input name="company" autocomplete="organization" class={field} placeholder="Opcional" />
-        </label>
-        <label>
-          <span class={label}>Cidade / UF</span>
-          <input name="city" autocomplete="address-level2" class={field} placeholder="Ex.: Natal-RN" />
-        </label>
-        <label class="sm:col-span-2">
-          <span class={label}>Modelo de interesse</span>
-          <select name="model" class={field}>
-            <option value="">Ainda não sei o modelo</option>
-            {allModels.map((m) => <option value={m}>{m}</option>)}
-          </select>
-        </label>
-        <label class="sm:col-span-2">
-          <span class={label}>O que você quer produzir?</span>
-          <textarea
-            name="message"
-            rows="4"
-            class={field}
-            placeholder="Materiais, tamanho das chapas, volume por mês..."></textarea>
-        </label>
+        </dl>
+        <Image src={factory} alt="Ícone de fábrica da CM Equipamentos" width={133} height={142} class="mt-10" />
       </div>
-      <button
-        type="submit"
-        class="group mt-7 inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-lg bg-deep px-6 font-display font-semibold text-white transition-colors hover:bg-[#084a82]"
-      >
-        <Icon name="whatsapp" size={20} />
-        Enviar pelo WhatsApp
-      </button>
-      <p class="mt-3 text-center text-sm text-muted">
-        Abrimos o WhatsApp com a sua mensagem pronta. É só enviar.
-      </p>
-    </form>
+
+      <form id="quote-form" class="half-r rounded-[1.25rem] border border-line bg-white p-6 sm:p-8">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="sm:col-span-2">
+            <span class={label}>Nome <span class="text-deep" aria-hidden="true">*</span></span>
+            <input
+              name="name"
+              required
+              pattern=".*\S.*"
+              title="Escreva seu nome"
+              autocomplete="name"
+              class="m-input"
+            />
+          </label>
+          <label>
+            <span class={label}>Empresa</span>
+            <input name="company" autocomplete="organization" class="m-input" />
+          </label>
+          <label>
+            <span class={label}>Cidade e estado</span>
+            <input name="city" autocomplete="address-level2" class="m-input" />
+          </label>
+          <label class="sm:col-span-2">
+            <span class={label}>Modelo de interesse</span>
+            <select name="model" class="m-input">
+              <option value="">Ainda não sei o modelo</option>
+              {allModels.map((m) => <option value={m}>{m}</option>)}
+            </select>
+          </label>
+          <label class="sm:col-span-2">
+            <span class={label}>O que você quer produzir</span>
+            <textarea name="message" rows="3" class="m-input"></textarea>
+          </label>
+        </div>
+        <button type="submit" class="btn btn--primary mt-6 w-full">
+          <Icon name="whatsapp" size={20} />
+          Enviar pelo WhatsApp
+        </button>
+      </form>
+    </div>
   </div>
 </section>
 

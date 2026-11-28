@@ -10,85 +10,52 @@ const items = stats.map((s) => ({
 }));
 ---
 
-<section aria-label="A CM em números" class="border-y border-line bg-surface">
-  <dl class="container-page grid grid-cols-2 lg:grid-cols-4">
-    {
-      items.map((s, i) => (
-        <div
-          class:list={[
-            'relative px-2 py-8 md:px-6 md:py-10',
-            i % 2 === 1 && 'border-l border-line',
-            i >= 2 && 'border-t border-line lg:border-t-0',
-            i === 2 && 'lg:border-l',
-            s.flag && 'is-placeholder',
-          ]}
-          data-reveal
-          style={`--reveal-delay:${i * 70}ms`}
-        >
-          <dt class="mt-2 text-sm leading-snug text-muted md:text-[0.95rem]">{s.label}</dt>
-          <dd class="order-first font-display text-[2.4rem] font-extrabold leading-none tracking-tight text-deep tabular md:text-[3.25rem]">
-            {s.prefix}
-            <span data-founded={s.value === 'years' ? site.foundedYear : undefined} data-count={s.n}>{s.n}</span>
-            {s.suffix && <span class="text-[0.55em] font-bold text-brand">{s.suffix}</span>}
-          </dd>
-          {s.flag && <span class="placeholder-tag">exemplo</span>}
-        </div>
-      ))
-    }
-  </dl>
-</section>
+<dl class="grid grid-cols-2 border-t border-line lg:grid-cols-4" aria-label="A CM em números">
+  {
+    items.map((s, i) => (
+      <div
+        class:list={[
+          'stat-item relative flex flex-col py-5 lg:py-6',
+          i % 2 === 1 ? 'pl-5 lg:pl-6' : 'pr-5',
+          i % 2 === 1 && 'border-l border-line',
+          i === 2 && 'lg:border-l lg:pl-6',
+          i >= 2 && 'border-t border-line lg:border-t-0',
+          s.flag && 'is-placeholder',
+        ]}
+      >
+        <dt class="mt-1.5 text-sm leading-snug text-muted">{s.label}</dt>
+        <dd class="stat order-first font-display font-extrabold leading-none tracking-tight text-deep tabular">
+          {s.prefix}
+          <span data-founded={s.value === 'years' ? site.foundedYear : undefined} data-stat={s.value === 'years' ? 'years' : undefined}>
+            {s.n}
+          </span>
+          {s.suffix}
+        </dd>
+        {s.flag && <span class="placeholder-tag">exemplo</span>}
+      </div>
+    ))
+  }
+</dl>
 
 <script>
   // O site é estático: recalcula os anos no navegador para não congelar no ano do build.
   document.querySelectorAll<HTMLElement>('[data-founded]').forEach((el) => {
-    const n = new Date().getFullYear() - Number(el.dataset.founded);
-    el.dataset.count = String(n);
-    el.textContent = String(n);
+    el.textContent = String(new Date().getFullYear() - Number(el.dataset.founded));
   });
-  const nums = document.querySelectorAll<HTMLElement>('[data-count]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          io.unobserve(e.target);
-          const el = e.target as HTMLElement;
-          const target = Number(el.dataset.count);
-          const start = performance.now();
-          const dur = 1200;
-          const tick = (t: number) => {
-            const k = Math.min(1, (t - start) / dur);
-            el.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
-            if (k < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }
-      },
-      { threshold: 0.6 },
-    );
-    nums.forEach((n) => io.observe(n));
-  }
 </script>
 
 <style>
-  div {
-    display: flex;
-    flex-direction: column;
-  }
   .is-placeholder {
     outline: 2px dashed #e0a100;
-    outline-offset: -6px;
+    outline-offset: -4px;
   }
   .placeholder-tag {
     position: absolute;
-    top: 0.6rem;
-    right: 0.75rem;
+    top: 0.5rem;
+    right: 0.5rem;
     font-size: 0.65rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #8a6200;
+    color: #6b4c00;
     background: #fff4d1;
     padding: 0.15rem 0.45rem;
     border-radius: 4px;
