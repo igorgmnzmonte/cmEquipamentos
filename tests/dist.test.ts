@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readdirSync, readFileSync } from 'node:fs';
 import { readDist } from './helpers';
 
 const html = readDist();
@@ -102,6 +103,57 @@ describe('páginas de máquina', () => {
       const selected = [...readDist(`maquinas/${slug}/index.html`).matchAll(/<option[^>]*selected[^>]*>/g)];
       expect(selected).toHaveLength(1);
       expect(selected[0]![0]).toContain(`value="${name}"`);
+    }
+  });
+});
+
+describe('ajustes da verificação de layout e do gate', () => {
+  const machine = (slug: string) => readDist(`maquinas/${slug}/index.html`);
+
+  it('o Tab não rola devagar: sem scroll-behavior: smooth no CSS', () => {
+    const dir = new URL('../dist/_astro/', import.meta.url);
+    const css = readdirSync(dir)
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(new URL(f, dir), 'utf8'))
+      .join('');
+    expect(css).not.toMatch(/scroll-behavior:\s*smooth/);
+  });
+
+  it('seções da home: rodapé alinhado no topo, telefone com área de toque, duas telas no celular', () => {
+    expect(html).toMatch(/<footer class="closing[^"]*"[^>]*><div class="wrap closing-grid"[^>]*><div class="grid12 items-start/);
+    expect(html).toMatch(/class="link inline-flex min-h-11 items-center font-display text-lg font-bold text-ink"/);
+    expect(html).toMatch(/<section id="diferenciais"[^>]*style="--hm: 2"/);
+    expect(html).toMatch(/<section id="contato"[^>]*style="--hm: 2"/);
+    // o texto das fresas começa na linha da esquerda, embaixo do título
+    expect(html).not.toMatch(/justify-between[^>]*>\s*<h2 id="fresas-h"/);
+  });
+
+  it('logo do cabeçalho e do rodapé com versões 1.5x e 2x (telas de alta densidade)', () => {
+    for (const cls of ['size-9', 'size-14']) {
+      const img = html.match(new RegExp(`<img[^>]*class="${cls}"[^>]*>`))?.[0] ?? '';
+      expect(img).toMatch(/srcset="[^"]* 1\.5x, [^"]* 2x"/);
+    }
+  });
+
+  it('páginas de máquina: só o .wrap dentro do topo e do bloco escuro, colunas no topo', () => {
+    for (const slug of ['cmrouter-x', 'force-x', 'x-5-0-duo']) {
+      const p = machine(slug);
+      expect(p).toMatch(/<section class="hero machine-hero[^>]*><div class="wrap"/);
+      expect(p).toMatch(/class="hero-text grid12[^"]*items-start/);
+      expect(p).toMatch(/<section class="included[^>]*><div class="wrap/);
+      expect(p).not.toMatch(/mh-ground|inc-ground/);
+    }
+  });
+
+  it('ficha com desenho marcado (quando não há segunda foto) e comparação com foto de cada linha', () => {
+    for (const slug of ['force-x', 'x-5-0-duo']) {
+      const marks = machine(slug).match(/class="drawing-mark"[^>]*title="([^"]+)"/g) ?? [];
+      expect(marks).toHaveLength(4);
+    }
+    expect(machine('cmrouter-x')).not.toContain('drawing-mark');
+    for (const slug of ['cmrouter-x', 'force-x', 'x-5-0-duo']) {
+      // três na tabela (tela larga) e três nos cartões (celular)
+      expect(machine(slug).match(/class="cmp-img"/g) ?? []).toHaveLength(6);
     }
   });
 });

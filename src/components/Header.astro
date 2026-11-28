@@ -36,14 +36,14 @@ const links = [
       >Pular para o conteúdo</a
     >
     <a href={isHome ? '#topo' : href('')} class="flex items-center gap-2.5" aria-label="CM Equipamentos, voltar ao topo">
-      <Image src={logo} alt="" width={36} height={36} class="size-9" loading="eager" />
+      <Image src={logo} alt="" width={36} height={36} densities={[1.5, 2]} class="size-9" loading="eager" />
       <span class="whitespace-nowrap font-display text-[1.05rem] font-extrabold tracking-tight text-ink">
         CM <span class="font-semibold text-muted">Equipamentos</span>
       </span>
     </a>
 
     <nav aria-label="Principal" class="hidden lg:block">
-      <ul class="flex items-center gap-8 text-[0.92rem] font-medium text-muted">
+      <ul class="flex items-center gap-5 whitespace-nowrap text-[0.92rem] font-medium text-muted xl:gap-8">
         <li class="relative">
           <button
             type="button"

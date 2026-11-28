@@ -27,16 +27,10 @@ const imgProps = {
 ---
 
 <section class="hero machine-hero overflow-hidden" data-enter aria-labelledby="maquina-h">
-  <div class="mh-ground" aria-hidden="true">
-    <span class="mh-panel"></span>
-    <span class="mh-stripe"></span>
-    <span class="mh-stripe mh-stripe--deep"></span>
-  </div>
-
   <div class="wrap">
     <Breadcrumb items={[{ label: 'Início', path: '/' }, { label: 'Máquinas', path: '/#linhas' }, { label: product.name }]} />
 
-    <div class="grid12 mt-8 flex-1 items-center gap-y-10 lg:mt-0">
+    <div class="hero-text grid12 mt-8 flex-1 items-start gap-y-10 lg:mt-0 lg:content-center">
       <div class="half-l lg:pr-10">
         <p class="kicker">{kicker}</p>
         <h1 id="maquina-h" class="mt-4">{product.name}</h1>
@@ -71,33 +65,15 @@ const imgProps = {
   /* no celular a barra do WhatsApp fica fixa embaixo: a placa não termina atrás dela */
   .machine-hero {
     padding-bottom: calc(var(--hpadb) + var(--bar));
+    /* o chão fica no fundo da própria seção (nada além do .wrap dentro dela): no desktop o painel
+       ocupa a direita com o corte inclinado; em telas estreitas vem de ponta a ponta embaixo */
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><polygon fill='%23E3F2FC' points='0,70.6 100,58 100,100 0,100'/><polygon fill='%231E9BE0' points='0,70.6 100,58 100,59.68 0,72.28'/><polygon fill='%230A5A9C' points='0,73.54 100,60.94 100,61.57 0,74.17'/></svg>") no-repeat 0 0 / 100% 100%;
   }
-  .mh-ground {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+  @media (min-width: 1024px) {
+    .machine-hero {
+      background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><polygon fill='%23E3F2FC' points='63.04,0 100,0 100,100 48.48,100'/><polygon fill='%231E9BE0' points='63.04,0 65.84,0 51.28,100 48.48,100'/><polygon fill='%230A5A9C' points='67.52,0 68.36,0 53.8,100 52.96,100'/></svg>");
+    }
   }
-  .mh-panel,
-  .mh-stripe {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    width: 56%;
-  }
-  .mh-panel {
-    background: var(--color-wash);
-    clip-path: polygon(34% 0, 100% 0, 100% 100%, 8% 100%);
-  }
-  .mh-stripe {
-    background: var(--color-brand);
-    clip-path: polygon(34% 0, 39% 0, 13% 100%, 8% 100%);
-  }
-  .mh-stripe--deep {
-    background: var(--color-deep);
-    clip-path: polygon(42% 0, 43.5% 0, 17.5% 100%, 16% 100%);
-  }
-
   .mh-plate {
     position: relative;
     border-radius: 1.25rem;
@@ -122,24 +98,6 @@ const imgProps = {
     object-position: right center;
   }
 
-  @media (max-width: 1023px) {
-    /* em telas estreitas o painel vem de ponta a ponta atrás da placa, com o corte no alto */
-    .mh-panel,
-    .mh-stripe {
-      top: auto;
-      width: 100%;
-      height: 42%;
-    }
-    .mh-panel {
-      clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%);
-    }
-    .mh-stripe {
-      clip-path: polygon(0 30%, 100% 0, 100% 4%, 0 34%);
-    }
-    .mh-stripe--deep {
-      clip-path: polygon(0 37%, 100% 7%, 100% 8.5%, 0 38.5%);
-    }
-  }
   @media (min-width: 1024px) {
     .mh-img {
       width: auto;

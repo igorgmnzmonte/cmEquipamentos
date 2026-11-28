@@ -2,6 +2,9 @@
 import { Image } from 'astro:assets';
 import type { Product } from '../../data/products';
 import routerX from '../../assets/RouterX.png';
+import Icon from '../Icon.astro';
+import MachineDrawing from './MachineDrawing.astro';
+import { specIcons } from '../../data/spec-icons';
 
 interface Props {
   product: Product;
@@ -27,7 +30,10 @@ const apps = product.applications;
           <dl class="half-l spec-list">
             {product.specs.map((s) => (
               <div class="spec-row">
-                <dt class="text-[15px] text-muted">{s.label}</dt>
+                <dt class="flex items-center gap-2.5 text-[15px] text-muted">
+                  {specIcons[s.label] && <Icon name={specIcons[s.label]!} size={22} class="shrink-0 text-deep" />}
+                  {s.label}
+                </dt>
                 <dd class="spec-value font-display font-extrabold text-ink tabular">{s.value}</dd>
               </div>
             ))}
@@ -41,16 +47,19 @@ const apps = product.applications;
             <Image src={photo.src} alt={photo.alt} widths={[480, photo.src.width]} sizes="(min-width: 1024px) 600px, 92vw" class="spec-photo-img" />
           </div>
         ) : (
-          apps.length > 0 && (
-            <div class="half-r lg:pl-10">
-              <h3>Aplicações</h3>
-              <ul class="apps mt-5">
-                {apps.map((a) => (
-                  <li>{a}</li>
-                ))}
-              </ul>
-            </div>
-          )
+          <div class="half-r">
+            <MachineDrawing product={product} />
+            {apps.length > 0 && (
+              <>
+                <h3 class="mt-10">Aplicações</h3>
+                <ul class="apps mt-5">
+                  {apps.map((a) => (
+                    <li>{a}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
         )
       }
 
@@ -103,9 +112,9 @@ const apps = product.applications;
   .spec-row {
     display: grid;
     grid-template-columns: minmax(7.5rem, 0.8fr) 2fr;
-    align-items: baseline;
+    align-items: center;
     gap: 1rem;
-    padding-block: 1.6rem;
+    padding-block: 2rem;
     border-bottom: 1px solid var(--color-line);
   }
   .spec-value {

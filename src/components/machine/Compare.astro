@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import { featuredRouters, type Product } from '../../data/products';
 import Icon from '../Icon.astro';
 import { href } from '../../lib/base-path';
+import { specIcons } from '../../data/spec-icons';
 
 interface Props {
   current: Product;
@@ -16,7 +18,7 @@ const rows = ['Controladora', 'Motor', 'Spindle', 'Deslocamento'].filter((label)
 const value = (m: Product, label: string) => m.specs.find((s) => s.label === label)!.value;
 ---
 
-<section class="compare" aria-labelledby="comparar-h">
+<section class="compare" style="--hm: 2" aria-labelledby="comparar-h">
   <div class="wrap justify-center">
     <h2 id="comparar-h">Compare as três linhas</h2>
 
@@ -33,6 +35,9 @@ const value = (m: Product, label: string) => m.specs.find((s) => s.label === lab
             {
               machines.map((m) => (
                 <th scope="col" class:list={['cmp-head', m.slug === current.slug && 'is-current']}>
+                  <span class="cmp-photo mb-3">
+                    <Image src={m.image} alt="" widths={[480]} sizes="320px" class="cmp-img" />
+                  </span>
                   <span class="block font-display text-lg font-extrabold leading-tight text-ink sm:text-xl">{m.short}</span>
                   {m.slug === current.slug ? (
                     <span class="mt-2 flex min-h-11 items-center text-sm font-normal text-deep">Esta máquina</span>
@@ -51,7 +56,12 @@ const value = (m: Product, label: string) => m.specs.find((s) => s.label === lab
           {
             rows.map((label) => (
               <tr>
-                <th scope="row" class="cmp-label text-[15px] font-normal text-muted">{label}</th>
+                <th scope="row" class="cmp-label text-[15px] font-normal text-muted">
+                  <span class="inline-flex items-center gap-2.5">
+                    {specIcons[label] && <Icon name={specIcons[label]!} size={20} class="shrink-0 text-deep" />}
+                    {label}
+                  </span>
+                </th>
                 {machines.map((m) => (
                   <td class:list={['cmp-cell font-display font-bold text-ink tabular', m.slug === current.slug && 'is-current']}>
                     {value(m, label)}
@@ -68,6 +78,9 @@ const value = (m: Product, label: string) => m.specs.find((s) => s.label === lab
         {
           machines.map((m) => (
             <li class:list={['cmp-card', m.slug === current.slug && 'is-current']}>
+              <span class="cmp-photo cmp-photo--card mb-3">
+                <Image src={m.image} alt="" widths={[480]} sizes="92vw" class="cmp-img" />
+              </span>
               <div class="flex items-baseline justify-between gap-3">
                 <h3>{m.short}</h3>
                 {m.slug === current.slug ? (
@@ -81,8 +94,11 @@ const value = (m: Product, label: string) => m.specs.find((s) => s.label === lab
               </div>
               <dl class="mt-3">
                 {rows.map((label) => (
-                  <div class="flex items-baseline justify-between gap-4 border-t border-line py-2.5">
-                    <dt class="text-sm text-muted">{label}</dt>
+                  <div class="flex items-center justify-between gap-4 border-t border-line py-2.5">
+                    <dt class="inline-flex items-center gap-2 text-sm text-muted">
+                      {specIcons[label] && <Icon name={specIcons[label]!} size={18} class="shrink-0 text-deep" />}
+                      {label}
+                    </dt>
                     <dd class="text-right font-display font-bold text-ink tabular">{value(m, label)}</dd>
                   </div>
                 ))}
@@ -100,12 +116,12 @@ const value = (m: Product, label: string) => m.specs.find((s) => s.label === lab
     width: 22%;
   }
   .cmp :is(th, td) {
-    padding: 1.25rem 1rem;
+    padding: 1rem;
     vertical-align: top;
   }
   .cmp thead :is(th, td) {
-    padding-top: 1.5rem;
-    padding-bottom: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0.75rem;
     vertical-align: bottom;
   }
   .cmp tbody tr {
@@ -128,6 +144,29 @@ const value = (m: Product, label: string) => m.specs.find((s) => s.label === lab
   }
   .cmp tbody tr:last-child td.is-current {
     border-radius: 0 0 0.75rem 0.75rem;
+  }
+  /* a foto de cada linha na mesma placa quadriculada dos desenhos */
+  .cmp-photo {
+    display: block;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background-color: #fff;
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center -1px;
+    overflow: hidden;
+  }
+  .cmp-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 932 / 650;
+    object-fit: contain;
+  }
+  .cmp-photo--card .cmp-img {
+    height: 150px;
   }
   .cmp-link:hover {
     color: var(--color-ink);
