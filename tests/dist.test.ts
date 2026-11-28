@@ -32,6 +32,11 @@ describe('página gerada', () => {
     expect(html).not.toContain('is-placeholder');
   });
 
+  it('navegação para fresas e páginas das máquinas', () => {
+    expect(html).toContain('href="/fresas/"');
+    for (const s of ['cmrouter-x', 'force-x', 'x-5-0-duo']) expect(html).toContain(`href="/maquinas/${s}/"`);
+  });
+
   it('sem vestígio de Blue, Laser ou Fiber', () => {
     expect(html).not.toMatch(/blue|laser|fiber/i);
   });

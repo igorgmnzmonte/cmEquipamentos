@@ -6,9 +6,10 @@ import { asset } from '../lib/base-path';
 interface Props {
   title: string;
   description: string;
+  ld?: Record<string, unknown>;
 }
 
-const { title, description } = Astro.props;
+const { title, description, ld } = Astro.props;
 ---
 
 <!doctype html>
@@ -21,7 +22,7 @@ const { title, description } = Astro.props;
     <meta name="theme-color" content="#FFFFFF" />
     <meta name="page-type" content="product" />
     <meta name="site-kind" content="other" />
-    <Seo title={title} description={description} />
+    <Seo title={title} description={description} ld={ld} />
     <!-- camada de movimento e momentos do kit tasteskill, copiados sem alteração em public/assets -->
     <link rel="stylesheet" href={asset('assets/motion/motion.css')} />
     <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>

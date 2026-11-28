@@ -4,11 +4,23 @@ import logo from '../assets/CMlogo.png';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import { quoteMessage, waLink } from '../lib/whatsapp';
+import { href } from '../lib/base-path';
+import { featuredRouters } from '../data/products';
 
+const base = import.meta.env.BASE_URL;
+const strip = (p: string) => p.replace(/\/+$/, '');
+const isHome = strip(Astro.url.pathname) === strip(base);
+const anchor = (id: string) => (isHome ? `#${id}` : href(`/#${id}`));
+
+const machines = featuredRouters.map((p) => ({
+  href: href(`maquinas/${p.slug}/`),
+  label: p.name,
+  note: p.note,
+}));
 const links = [
-  { href: '#linhas', label: 'Linhas' },
-  { href: '#diferenciais', label: 'Diferenciais' },
-  { href: '#como-funciona', label: 'Como funciona' },
+  { href: href('fresas/'), label: 'Fresas' },
+  { href: anchor('diferenciais'), label: 'Diferenciais' },
+  { href: anchor('como-funciona'), label: 'Como funciona' },
   { href: '#contato', label: 'Contato' },
 ];
 ---
@@ -23,7 +35,7 @@ const links = [
       class="absolute left-0 top-3 z-[60] -translate-y-24 rounded-lg bg-deep px-4 py-3 font-semibold text-white focus:translate-y-0"
       >Pular para o conteúdo</a
     >
-    <a href="#topo" class="flex items-center gap-2.5" aria-label="CM Equipamentos, voltar ao topo">
+    <a href={isHome ? '#topo' : href('')} class="flex items-center gap-2.5" aria-label="CM Equipamentos, voltar ao topo">
       <Image src={logo} alt="" width={36} height={36} class="size-9" loading="eager" />
       <span class="whitespace-nowrap font-display text-[1.05rem] font-extrabold tracking-tight text-ink">
         CM <span class="font-semibold text-muted">Equipamentos</span>
@@ -32,6 +44,34 @@ const links = [
 
     <nav aria-label="Principal" class="hidden lg:block">
       <ul class="flex items-center gap-8 text-[0.92rem] font-medium text-muted">
+        <li class="relative">
+          <button
+            type="button"
+            id="machines-toggle"
+            class="inline-flex items-center gap-1 transition-colors hover:text-ink"
+            aria-expanded="false"
+            aria-controls="machines-panel"
+          >
+            Máquinas
+            <svg class="machines-chevron size-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <ul
+            id="machines-panel"
+            hidden
+            class="absolute left-1/2 top-full mt-4 w-72 -translate-x-1/2 rounded-lg border border-line bg-white p-2 shadow-[0_8px_24px_rgba(13,27,42,0.10)]"
+          >
+            {
+              machines.map((m) => (
+                <li>
+                  <a href={m.href} class="block rounded-lg px-3 py-2.5 hover:bg-surface">
+                    <span class="block font-display font-semibold text-ink">{m.label}</span>
+                    <span class="block text-sm text-muted">{m.note}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
         {
           links.map((l) => (
             <li>
@@ -68,6 +108,20 @@ const links = [
     class="hidden border-t border-line bg-white lg:hidden"
   >
     <ul class="wrap flex flex-col py-3">
+      <li>
+        <span class="block pb-1 pt-3 text-sm font-semibold uppercase tracking-wide text-muted">Máquinas</span>
+        <ul class="border-l border-line pl-4">
+          {
+            machines.map((m) => (
+              <li>
+                <a href={m.href} class="block py-2.5 font-display text-lg font-semibold text-ink hover:text-deep">
+                  {m.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </li>
       {
         links.map((l) => (
           <li>
@@ -92,6 +146,32 @@ const links = [
   const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  const mToggle = document.getElementById('machines-toggle')!;
+  const mPanel = document.getElementById('machines-panel')!;
+  const setMachines = (open: boolean) => {
+    mToggle.setAttribute('aria-expanded', String(open));
+    mPanel.hidden = !open;
+    mToggle.querySelector('.machines-chevron')!.classList.toggle('rotate-180', open);
+  };
+  const machinesOpen = () => mToggle.getAttribute('aria-expanded') === 'true';
+  mToggle.addEventListener('click', () => setMachines(!machinesOpen()));
+  mPanel.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setMachines(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (machinesOpen() && !mToggle.parentElement!.contains(e.target as Node)) setMachines(false);
+  });
+  mToggle.parentElement!.addEventListener('focusout', (e) => {
+    const next = e.relatedTarget as Node | null;
+    if (next && !mToggle.parentElement!.contains(next)) setMachines(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && machinesOpen()) {
+      setMachines(false);
+      mToggle.focus();
+    }
+  });
 
   const setOpen = (open: boolean) => {
     toggle.setAttribute('aria-expanded', String(open));
