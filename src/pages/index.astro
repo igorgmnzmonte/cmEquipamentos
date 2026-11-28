@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 
 const title = 'CM Equipamentos — Router CNC no Nordeste';
 const description =
@@ -7,5 +10,9 @@ const description =
 ---
 
 <BaseLayout title={title} description={description}>
-  <main></main>
+  <Header />
+  <main>
+    <Hero />
+  </main>
+  <WhatsAppFloat />
 </BaseLayout>

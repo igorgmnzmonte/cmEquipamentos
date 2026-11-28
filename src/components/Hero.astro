@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import duo from '../assets/Router5.0duo.png';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { quoteMessage, waLink } from '../lib/whatsapp';
+import { site } from '../data/site';
+
+const proof = [
+  `Fábrica em ${site.address.city}-${site.address.state}`,
+  `Desde ${site.foundedYear}`,
+  'Instalação e treinamento inclusos',
+];
+---
+
+<section id="topo" class="relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
+  <div class="container-page grid items-center gap-12 lg:grid-cols-[1fr_1.08fr] lg:gap-10">
+    <div class="hero-in max-w-xl">
+      <p class="eyebrow">Router CNC · Laser CO2 · Laser fiber</p>
+      <h1
+        class="mt-5 text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.025em] sm:text-[3.4rem] lg:text-[4rem]"
+      >
+        Pioneira na fabricação de router CNC no Nordeste.
+      </h1>
+      <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted">
+        Fabricação própria em Cabedelo-PB desde 2017, com instalação, treinamento e suporte de
+        quem está perto.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <Button href={waLink(quoteMessage())} external>
+          Solicitar orçamento
+          <Icon name="arrow" size={18} class="transition-transform group-hover:translate-x-0.5" />
+        </Button>
+        <Button href="#linhas" variant="secondary">Conhecer as linhas</Button>
+      </div>
+      <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+        {
+          proof.map((p) => (
+            <li class="flex items-center gap-2">
+              <Icon name="check" size={16} class="text-brand" />
+              {p}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="hero-stage relative">
+      <div
+        class="absolute inset-0 overflow-hidden rounded-[1.75rem] bg-wash"
+        aria-hidden="true"
+      >
+        <div class="stripe absolute -right-[12%] top-0 h-full w-[46%] bg-brand/90"></div>
+        <div class="stripe absolute -right-[30%] top-0 h-full w-[22%] bg-deep/90"></div>
+        <div
+          class="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,90,156,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,90,156,0.06)_1px,transparent_1px)] bg-[size:32px_32px]"
+        >
+        </div>
+      </div>
+      <Image
+        src={duo}
+        alt="CMRouter X 5.0 DUO, router CNC com dois spindles para corte e vinco automático de ACM"
+        widths={[480, 720, 932]}
+        sizes="(min-width: 1024px) 600px, 92vw"
+        loading="eager"
+        fetchpriority="high"
+        class="relative mx-auto w-full max-w-[932px] px-3 py-6 sm:px-6 sm:py-10"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .stripe {
+    clip-path: polygon(38% 0, 100% 0, 62% 100%, 0 100%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-in > * {
+      animation: rise 0.9s var(--ease-out-soft) both;
+    }
+    .hero-in > :nth-child(2) { animation-delay: 80ms; }
+    .hero-in > :nth-child(3) { animation-delay: 160ms; }
+    .hero-in > :nth-child(4) { animation-delay: 240ms; }
+    .hero-in > :nth-child(5) { animation-delay: 320ms; }
+    .hero-stage {
+      animation: stage 1.1s var(--ease-out-soft) 120ms both;
+    }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+  }
+  @keyframes stage {
+    from { opacity: 0; transform: translateX(24px) scale(0.985); }
+  }
+</style>
