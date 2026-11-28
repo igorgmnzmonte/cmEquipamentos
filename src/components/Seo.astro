@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import { asset } from '../lib/base-path';
 
 interface Props {
   title: string;
@@ -8,7 +9,7 @@ interface Props {
 
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
-const ogImage = new URL('/og-cm.jpg', Astro.site ?? site.url).href;
+const ogImage = new URL(asset('og-cm.jpg'), Astro.site ?? site.url).href;
 
 const ld = {
   '@context': 'https://schema.org',
@@ -17,7 +18,7 @@ const ld = {
   description,
   url: Astro.site?.href ?? site.url,
   image: ogImage,
-  logo: new URL('/apple-touch-icon.png', Astro.site ?? site.url).href,
+  logo: new URL(asset('apple-touch-icon.png'), Astro.site ?? site.url).href,
   telephone: site.phoneIntl,
   foundingDate: String(site.foundedYear),
   address: {
@@ -33,8 +34,8 @@ const ld = {
 ---
 
 <link rel="canonical" href={canonical} />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')} />
+<link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:site_name" content={site.name} />
