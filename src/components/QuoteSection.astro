@@ -6,6 +6,12 @@ import { allModels } from '../data/products';
 import { site } from '../data/site';
 import { quoteMessage, waLink } from '../lib/whatsapp';
 
+interface Props {
+  /** modelo que já vem marcado no seletor (página de cada máquina) */
+  model?: string;
+}
+
+const { model } = Astro.props;
 const fullAddress = `${site.address.street} — ${site.address.city}, ${site.address.state}`;
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   `${site.address.street}, ${site.address.city} - ${site.address.state}`,
@@ -33,7 +39,7 @@ const label = 'text-sm font-semibold text-ink';
                 href={waLink(quoteMessage())}
                 target="_blank"
                 rel="noopener"
-                class="link font-display text-lg font-bold text-ink"
+                class="link inline-flex min-h-11 items-center font-display text-lg font-bold text-ink"
               >
                 {site.phoneDisplay}
               </a>
@@ -79,7 +85,7 @@ const label = 'text-sm font-semibold text-ink';
             <span class={label}>Modelo de interesse</span>
             <select name="model" class="m-input">
               <option value="">Ainda não sei o modelo</option>
-              {allModels.map((m) => <option value={m}>{m}</option>)}
+              {allModels.map((m) => <option value={m} selected={m === model}>{m}</option>)}
             </select>
           </label>
           <label class="sm:col-span-2">

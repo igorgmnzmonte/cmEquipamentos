@@ -1,0 +1,104 @@
+---
+import Button from './Button.astro';
+import FresaProfile from './fresas/FresaProfile.astro';
+import { fresas } from '../data/fresas';
+import { href } from '../lib/base-path';
+
+const destaques = fresas.filter((f) => f.destaque);
+const link = href('fresas/');
+---
+
+<section id="fresas" class="bg-wash" aria-labelledby="fresas-h">
+  <div class="wrap">
+    <h2 id="fresas-h">Fresas para todos os materiais</h2>
+    <p class="mt-4 max-w-[34rem] leading-relaxed text-muted">
+      A CM vende todos os tipos de fresa para router. Peça pelo WhatsApp e receba medidas e preço.
+    </p>
+
+    <ul class="ft-list mt-[var(--head-gap)]">
+      {
+        destaques.map((f) => (
+          <li>
+            <a href={href(`fresas/#${f.id}`)} class="ft-card">
+              <span class="ft-plate">
+                <FresaProfile perfil={f.perfil} class="ft-draw text-deep" />
+              </span>
+              <span class="ft-body">
+                <span class="ft-name font-display">{f.nome}</span>
+                <span class="mt-1.5 block text-[15px] leading-relaxed text-muted">{f.paraQue}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-8">
+      <Button href={link}>Ver todas as fresas</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ft-list {
+    display: grid;
+    gap: var(--gutter);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 1024px) {
+    .ft-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .ft-card {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: #fff;
+    transition:
+      border-color 220ms var(--ease-out-soft),
+      box-shadow 220ms var(--ease-out-soft);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ft-card:hover {
+      border-color: #b9d6ec;
+      box-shadow: 0 18px 36px -28px rgb(10 90 156 / 0.5);
+    }
+  }
+  .ft-plate {
+    display: grid;
+    place-items: center;
+    padding: 1.25rem 1rem 1rem;
+    background-color: var(--color-surface);
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: center -1px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  /* no celular a seção cabe em uma tela e meia: sem isso o próximo bloco aparecia no segundo quadro */
+  @media (max-width: 639px) {
+    .ft-plate {
+      padding: 0.75rem 0.75rem 0.625rem;
+    }
+  }
+  .ft-plate :global(.ft-draw) {
+    width: auto;
+    height: clamp(104px, 14vh, 140px);
+    max-width: 100%;
+  }
+  .ft-body {
+    padding: 1rem 1.1rem 1.15rem;
+  }
+  .ft-name {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+</style>

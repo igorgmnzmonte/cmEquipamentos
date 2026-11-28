@@ -1,0 +1,154 @@
+---
+import { featuredRouters, type Product } from '../../data/products';
+import Icon from '../Icon.astro';
+import { href } from '../../lib/base-path';
+import { specIcons } from '../../data/spec-icons';
+
+interface Props {
+  current: Product;
+}
+
+const { current } = Astro.props;
+const machines = featuredRouters;
+// só as linhas que as três máquinas têm: campo sem dado não aparece
+const rows = ['Controladora', 'Motor', 'Spindle', 'Deslocamento'].filter((label) =>
+  machines.every((m) => m.specs.some((s) => s.label === label)),
+);
+const value = (m: Product, label: string) => m.specs.find((s) => s.label === label)!.value;
+---
+
+<section class="compare" aria-labelledby="comparar-h">
+  <div class="wrap justify-center">
+    <h2 id="comparar-h">Compare as três linhas</h2>
+
+    <div class="mt-[var(--head-gap)]">
+      <table class="cmp hidden w-full table-fixed text-left sm:table">
+        <caption class="sr-only">Comparação entre {machines.map((m) => m.name).join(', ')}</caption>
+        <colgroup>
+          <col class="cmp-labelcol" />
+          {machines.map((m) => <col class:list={[m.slug === current.slug && 'is-current']} />)}
+        </colgroup>
+        <thead>
+          <tr>
+            <td></td>
+            {
+              machines.map((m) => (
+                <th scope="col" class:list={['cmp-head', m.slug === current.slug && 'is-current']}>
+                  <span class="block font-display text-lg font-extrabold leading-tight text-ink sm:text-xl">{m.short}</span>
+                  {m.slug === current.slug ? (
+                    <span class="mt-2 flex min-h-11 items-center text-sm font-normal text-deep">Esta máquina</span>
+                  ) : (
+                    <a href={href(`maquinas/${m.slug}/`)} class="cmp-link mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-deep">
+                      Ver {m.short}
+                      <Icon name="arrow" size={16} />
+                    </a>
+                  )}
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((label) => (
+              <tr>
+                <th scope="row" class="cmp-label text-[15px] font-normal text-muted">
+                  <span class="inline-flex items-center gap-2.5">
+                    {specIcons[label] && <Icon name={specIcons[label]!} size={20} class="shrink-0 text-deep" />}
+                    {label}
+                  </span>
+                </th>
+                {machines.map((m) => (
+                  <td class:list={['cmp-cell font-display font-bold text-ink tabular', m.slug === current.slug && 'is-current']}>
+                    {value(m, label)}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <!-- no celular, uma máquina por bloco: três colunas não cabem com folga -->
+      <ul class="cmp-stack flex flex-col gap-4 sm:hidden">
+        {
+          machines.map((m) => (
+            <li class:list={['cmp-card', m.slug === current.slug && 'is-current']}>
+              <div class="flex items-baseline justify-between gap-3">
+                <h3>{m.short}</h3>
+                {m.slug === current.slug ? (
+                  <span class="text-sm text-deep">Esta máquina</span>
+                ) : (
+                  <a href={href(`maquinas/${m.slug}/`)} class="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-deep">
+                    Ver {m.short}
+                    <Icon name="arrow" size={16} />
+                  </a>
+                )}
+              </div>
+              <dl class="mt-3">
+                {rows.map((label) => (
+                  <div class="flex items-center justify-between gap-4 border-t border-line py-2.5">
+                    <dt class="inline-flex items-center gap-2 text-sm text-muted">
+                      {specIcons[label] && <Icon name={specIcons[label]!} size={18} class="shrink-0 text-deep" />}
+                      {label}
+                    </dt>
+                    <dd class="text-right font-display font-bold text-ink tabular">{value(m, label)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cmp-labelcol {
+    width: 22%;
+  }
+  .cmp :is(th, td) {
+    padding: 1rem;
+    vertical-align: top;
+  }
+  .cmp thead :is(th, td) {
+    padding-top: 1rem;
+    padding-bottom: 0.75rem;
+    vertical-align: bottom;
+  }
+  .cmp tbody tr {
+    border-top: 1px solid var(--color-line);
+  }
+  .cmp tbody tr:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .cmp-cell {
+    font-size: clamp(1rem, 0.6vw + 0.85rem, 1.5rem);
+    line-height: 1.25;
+  }
+  /* a coluna da página atual: um fundo claro de cima a baixo, com a faixa azul no topo */
+  .cmp .is-current {
+    background: var(--color-surface);
+  }
+  .cmp-head.is-current {
+    box-shadow: inset 0 4px 0 var(--color-brand);
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+  .cmp tbody tr:last-child td.is-current {
+    border-radius: 0 0 0.75rem 0.75rem;
+  }
+  .cmp-link:hover {
+    color: var(--color-ink);
+  }
+
+  .cmp-card {
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    padding: 1rem 1.25rem 0.5rem;
+  }
+  .cmp-card.is-current {
+    background: var(--color-surface);
+    box-shadow: inset 0 4px 0 var(--color-brand);
+  }
+</style>

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { Product } from '../data/products';
 import Button from './Button.astro';
+import { href } from '../lib/base-path';
 import { quoteMessage, waLink } from '../lib/whatsapp';
 
 interface Props {
@@ -57,12 +58,13 @@ const titleId = `${product.id}-h`;
           )
         }
 
-        <div class="mt-8">
+        <div class="mt-8 flex flex-wrap gap-3 max-sm:flex-col">
           <Button href={waLink(quoteMessage(product.name))} external>Orçar a {product.short}</Button>
+          <Button href={href(`maquinas/${product.slug}/`)} variant="secondary">Ver ficha técnica</Button>
         </div>
       </div>
 
-      <div class="half-r">
+      <div class="half-r stage-col">
         {
           develop ? (
             <figure class="stage" data-moment="picture-develops">
@@ -71,7 +73,7 @@ const titleId = `${product.id}-h`;
                 alt={product.imageAlt}
                 widths={[480, product.image.width]}
                 sizes="(min-width: 1024px) 600px, 92vw"
-                class:list={['stage-img', product.cropTop && 'crop-top']}
+                class="stage-img"
               />
             </figure>
           ) : (
@@ -81,7 +83,7 @@ const titleId = `${product.id}-h`;
                 alt={product.imageAlt}
                 widths={[480, product.image.width]}
                 sizes="(min-width: 1024px) 600px, 92vw"
-                class:list={['stage-img', product.cropTop && 'crop-top']}
+                class="stage-img"
               />
             </div>
           )
@@ -106,22 +108,20 @@ const titleId = `${product.id}-h`;
     max-width: 100%;
     padding: 1.5rem;
   }
-  .stage-img.crop-top {
-    aspect-ratio: 684 / 600;
-    width: 100%;
-    object-fit: cover;
-    object-position: top;
-    padding: 0;
-  }
+  /* no desktop o palco da foto ocupa a altura da seção: sem ele, a seção de ficha curta deixava
+     um vão de tela vazia antes da seguinte */
   @media (min-width: 1024px) {
+    .stage-col {
+      align-self: stretch;
+    }
+    .stage {
+      display: grid;
+      place-items: center;
+      height: 100%;
+    }
     .stage-img {
       max-height: min(560px, calc(100svh - var(--padt) - var(--padb) - 40px));
       object-fit: contain;
-    }
-    .stage-img.crop-top {
-      object-fit: cover;
-      width: auto;
-      margin-inline: auto;
     }
   }
 </style>

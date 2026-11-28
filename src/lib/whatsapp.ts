@@ -11,6 +11,10 @@ export function quoteMessage(model?: string): string {
   return model ? `${GREETING} da ${model}.` : `${GREETING}.`;
 }
 
+export function fresaMessage(nome: string): string {
+  return `Olá! Vim pelo site e gostaria de consultar medidas e preço da fresa ${nome}.`;
+}
+
 export type QuoteForm = {
   name: string;
   company?: string;

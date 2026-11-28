@@ -1,0 +1,124 @@
+---
+import { fresas, type Perfil } from '../../data/fresas';
+
+interface Props {
+  perfil: Perfil;
+  class?: string;
+}
+
+const { perfil, class: className } = Astro.props;
+const nome = fresas.find((f) => f.perfil === perfil)?.nome ?? perfil;
+
+/*
+  Desenho técnico de perfil, vista lateral: haste em cima, parte de corte embaixo.
+  Mesma grade para os oito (viewBox 160×200, eixo em x = 80, haste de 26 de largura)
+  para a grade ler como uma família. Traço único em currentColor, 1,5 px na tela.
+  Sem ids no SVG: o mesmo desenho aparece mais de uma vez na página.
+*/
+
+const L = 64; // borda esquerda do corpo de corte
+const R = 96; // borda direita
+
+/** haste com chanfro no topo, de y = 8 até `ate`, e o colo que abre até a largura do corpo */
+const haste = (ate: number) => `M67 ${ate} V12 L71 8 H89 L93 12 V${ate}`;
+
+/** hachura a 45° dentro de um retângulo (linhas curtas, sem clipPath) */
+function hachura(x1: number, y1: number, x2: number, y2: number, passo = 5): string {
+  const d: string[] = [];
+  for (let s = x1 + y1 + passo; s < x2 + y2; s += passo) {
+    const xa = Math.max(x1, s - y2);
+    const xb = Math.min(x2, s - y1);
+    if (xb - xa < 0.5) continue;
+    d.push(`M${xa} ${s - xa}L${xb} ${s - xb}`);
+  }
+  return d.join('');
+}
+
+/** arestas helicoidais de lado a lado do corpo; `sobe` = a hélice sobe para a direita (up-cut) */
+function helice(de: number, ate: number, sobe: boolean, passo = 13): string {
+  const d: string[] = [];
+  for (let y = de + 9; y <= ate - 9; y += passo) {
+    const [ya, yb] = sobe ? [y + 9, y - 9] : [y - 9, y + 9];
+    d.push(`M${L} ${ya}Q80 ${y + (sobe ? 3 : -3)} ${R} ${yb}`);
+  }
+  return d.join('');
+}
+
+/** seta do sentido do cavaco, à direita do corpo */
+function seta(de: number, ate: number): string {
+  const dir = ate < de ? 1 : -1; // 1 = aponta para cima
+  return `M124 ${de}V${ate}M119 ${ate + dir * 6}L124 ${ate}L129 ${ate + dir * 6}`;
+}
+
+/** corpo reto padrão: colo em y 92–98, fundo plano em y 184 */
+const corpo = `M67 92L${L} 98V184H${R}V98L93 92`;
+
+type Desenho = { linhas: string; finas?: string; hach?: string };
+
+const desenhos: Record<Perfil, Desenho> = {
+  'reta-1c': {
+    linhas: `${haste(92)}${corpo}M72 102V184M84 102V184`,
+    hach: hachura(72, 102, 84, 184),
+  },
+  'reta-2c': {
+    linhas: `${haste(92)}${corpo}M69 102V184M75 102V184M85 102V184M91 102V184`,
+    hach: hachura(69, 102, 75, 184) + hachura(85, 102, 91, 184),
+  },
+  upcut: {
+    linhas: `${haste(92)}${corpo}${helice(98, 184, true)}`,
+    finas: seta(176, 108),
+  },
+  downcut: {
+    linhas: `${haste(92)}${corpo}${helice(98, 184, false)}`,
+    finas: seta(108, 176),
+  },
+  compressao: {
+    // hélice para baixo na metade de cima, para cima na de baixo: as duas empurram para o meio
+    linhas: `${haste(92)}${corpo}${helice(98, 142, false, 12)}${helice(140, 184, true, 12)}`,
+    finas: seta(102, 132) + seta(180, 150),
+  },
+  v: {
+    // cabeça mais larga que a haste, ponta em 90°
+    linhas: `${haste(118)}M67 118L52 130V146L80 174L108 146V130L93 118M52 146H108`,
+    finas: 'M68.7 162.7A16 16 0 0 1 91.3 162.7',
+    hach: hachura(52, 130, 108, 146, 6),
+  },
+  esferica: {
+    linhas: `${haste(92)}M67 92L${L} 98V166A16 16 0 0 0 ${R} 166V98L93 92${helice(98, 166, true, 13)}`,
+  },
+  rebaixo: {
+    // cabeça larga e curta, com as pastilhas de corte nas pontas
+    linhas: `${haste(140)}M67 140L56 150M93 140L104 150M30 150H130V176H30ZM44 164V176M116 164V176M30 164H44M116 164H130`,
+    hach: hachura(30, 164, 44, 176, 4) + hachura(116, 164, 130, 176, 4),
+  },
+};
+
+const d = desenhos[perfil];
+---
+
+<svg
+  viewBox="0 0 160 200"
+  width="160"
+  height="200"
+  role="img"
+  aria-label={`Desenho do perfil da fresa ${nome}`}
+  class:list={['fresa-profile', className]}
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <!-- eixo de centro, traço e ponto -->
+  <path d="M80 2V198" stroke-width="0.75" stroke-dasharray="10 3 2 3" opacity="0.4" vector-effect="non-scaling-stroke" />
+  {d.hach && <path d={d.hach} stroke-width="0.75" opacity="0.55" vector-effect="non-scaling-stroke" />}
+  <path d={d.linhas} stroke-width="1.5" vector-effect="non-scaling-stroke" />
+  {d.finas && <path d={d.finas} stroke-width="1.5" opacity="0.6" vector-effect="non-scaling-stroke" />}
+</svg>
+
+<style>
+  .fresa-profile {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

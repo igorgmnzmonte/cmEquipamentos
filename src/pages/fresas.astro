@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Icon from '../components/Icon.astro';
+import FresaProfile from '../components/fresas/FresaProfile.astro';
+import FresaCard from '../components/fresas/FresaCard.astro';
+import FresaFilter from '../components/fresas/FresaFilter.astro';
+import QuoteSection from '../components/QuoteSection.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { fresas } from '../data/fresas';
+import { site } from '../data/site';
+
+const title = 'Fresas para router CNC — CM Equipamentos';
+const description =
+  'Fresas para router CNC de todos os tipos: topo reto, helicoidal, compressão, V, ponta esférica e rebaixo. Medidas e preço pelo WhatsApp com a CM Equipamentos.';
+
+const origin = Astro.site ?? site.url;
+const pageUrl = new URL(Astro.url.pathname, origin).href;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Fresas para router CNC',
+  numberOfItems: fresas.length,
+  itemListElement: fresas.map((f, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: f.nome,
+    url: `${pageUrl}#${f.id}`,
+  })),
+};
+
+const byId = (id: string) => fresas.find((f) => f.id === id)!;
+// regras tiradas só do que está em fresas.ts: o material, a fresa indicada e o porquê
+const regras = [
+  {
+    caso: 'ACM, acrílico e alumínio',
+    fresa: byId('topo-reto-1-corte'),
+    porque: 'Uma aresta só: acabamento liso e boa saída de cavaco.',
+  },
+  {
+    caso: 'MDF melamínico e BP',
+    fresa: byId('compressao'),
+    porque: 'Corta sem lascar dos dois lados da chapa.',
+  },
+  {
+    caso: 'Gravação e vinco do ACM',
+    fresa: byId('v-gravacao-vinco'),
+    porque: 'Grava, chanfra e faz o vinco para dobra, em 60°, 90° ou 135°.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} ld={ld}>
+  <Header />
+  <main id="conteudo">
+    <section class="hero fresas-hero overflow-hidden" data-enter aria-labelledby="fresas-h">
+      <div class="fh-ground" aria-hidden="true">
+        <span class="fh-panel"></span>
+        <span class="fh-stripe"></span>
+        <span class="fh-stripe fh-stripe--deep"></span>
+      </div>
+
+      <div class="wrap">
+        <Breadcrumb items={[{ label: 'Início', path: '/' }, { label: 'Fresas' }]} />
+
+        <div class="grid12 mt-8 flex-1 items-center gap-y-10 lg:mt-0">
+          <div class="half-l lg:pr-10">
+            <p class="kicker">Catálogo de fresas</p>
+            <h1 id="fresas-h" class="mt-4">Fresas para router CNC</h1>
+            <p class="mt-6 max-w-[32rem] text-lg leading-relaxed text-muted">
+              A CM vende todos os tipos de fresa. Escolha o tipo pelo material que você corta e receba as
+              medidas e o preço pelo WhatsApp.
+            </p>
+            <div class="mt-9 flex flex-wrap gap-3">
+              <a href="#tipos" class="btn btn--primary">
+                Ver os tipos
+                <Icon name="arrow" size={18} />
+              </a>
+              <a href="#escolher" class="btn btn--secondary max-sm:!hidden">Como escolher</a>
+            </div>
+          </div>
+
+          <!-- a família inteira lado a lado, na mesma escala, como na capa de um catálogo -->
+          <div class="half-r fh-plate" data-enter-media aria-hidden="true">
+            <ol class="fh-rack">
+              {
+                fresas.map((f, i) => (
+                  <li>
+                    <FresaProfile perfil={f.perfil} class="text-deep" />
+                    <span class="fh-num font-display tabular">{String(i + 1).padStart(2, '0')}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fresas-grid" aria-labelledby="tipos-h">
+      <div class="wrap">
+        <div id="tipos" class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <h2 id="tipos-h">Tipos de fresa</h2>
+          <p class="max-w-md text-muted">Filtre pelo material. Cada tipo tem o botão para pedir medidas e preço.</p>
+        </div>
+
+        <div class="mt-[var(--head-gap)]">
+          <FresaFilter target="fresas-lista" />
+          <div id="fresas-lista" class="fg-list mt-8">
+            {fresas.map((f) => <FresaCard fresa={f} />)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="escolher" class="escolher bg-surface" aria-labelledby="escolher-h">
+      <div class="wrap justify-center">
+        <div class="grid12 items-start gap-y-10">
+          <div class="half-l lg:pr-10">
+            <h2 id="escolher-h">Como escolher a fresa</h2>
+            <p class="mt-6 max-w-md text-lg leading-relaxed text-muted">
+              Comece pelo material. Na dúvida, diga o que vai cortar e a CM indica a fresa certa.
+            </p>
+            <a href="#contato" class="mt-6 inline-flex min-h-11 items-center gap-2 font-display font-semibold text-deep">
+              Falar com a CM
+              <Icon name="arrow" size={18} />
+            </a>
+          </div>
+
+          <ol class="half-r rules">
+            {
+              regras.map((r, i) => (
+                <li class="rule">
+                  <span class="rule-n font-display tabular" aria-hidden="true">{i + 1}</span>
+                  <div class="rule-case">
+                    <p class="text-sm text-muted">Para</p>
+                    <p class="rule-title font-display">{r.caso}</p>
+                  </div>
+                  <div class="rule-pick">
+                    <p class="text-sm text-muted">Use</p>
+                    <a href={`#${r.fresa.id}`} class="rule-title rule-link font-display">{r.fresa.nome}</a>
+                    <p class="mt-1.5 text-[15px] leading-relaxed text-muted">{r.porque}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <QuoteSection model="Fresas" />
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+</BaseLayout>
+
+<style>
+  /* topo um pouco menor que uma tela: o catálogo começa logo abaixo */
+  .fresas-hero {
+    --h: 0.86;
+    padding-bottom: calc(var(--hpadb) + var(--bar));
+  }
+  .fh-ground {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .fh-panel,
+  .fh-stripe {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 56%;
+  }
+  .fh-panel {
+    background: var(--color-wash);
+    clip-path: polygon(34% 0, 100% 0, 100% 100%, 8% 100%);
+  }
+  .fh-stripe {
+    background: var(--color-brand);
+    clip-path: polygon(34% 0, 39% 0, 13% 100%, 8% 100%);
+  }
+  .fh-stripe--deep {
+    background: var(--color-deep);
+    clip-path: polygon(42% 0, 43.5% 0, 17.5% 100%, 16% 100%);
+  }
+
+  .fh-plate {
+    position: relative;
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-line);
+    background-color: #fff;
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+    padding: clamp(1.25rem, 2.4vw, 2.5rem) clamp(0.75rem, 1.6vw, 1.75rem);
+    box-shadow: 0 30px 60px -36px rgb(10 90 156 / 0.45);
+  }
+  /* quatro por linha: o desenho fica grande o bastante para ler a hélice e a ponta */
+  .fh-rack {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    row-gap: clamp(1rem, 2vw, 2rem);
+  }
+  .fh-rack :global(svg) {
+    width: auto;
+    height: clamp(120px, 15vw, 172px);
+    max-height: calc((100svh - var(--nav) - var(--hgap) - var(--hpadb) - 220px) / 2);
+    min-height: 96px;
+  }
+  .fh-rack li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .fh-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-deep);
+    background: #fff;
+    padding: 0 0.2rem;
+  }
+
+  .fg-list {
+    display: grid;
+    gap: var(--gutter);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 640px) {
+    .fg-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1280px) {
+    .fg-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .rules {
+    border-top: 2px solid var(--color-ink);
+  }
+  .rule {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 0.25rem 1.5rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .rule-n {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-deep);
+    padding-top: 0.1rem;
+  }
+  .rule-title {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: clamp(1.15rem, 0.5vw + 1rem, 1.4rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+  .rule-link {
+    color: var(--color-deep);
+    text-decoration: underline;
+    text-decoration-color: #b9d6ec;
+    text-underline-offset: 0.2em;
+  }
+  .rule-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 1023px) {
+    .fh-panel,
+    .fh-stripe {
+      top: auto;
+      width: 100%;
+      height: 42%;
+    }
+    .fh-panel {
+      clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%);
+    }
+    .fh-stripe {
+      clip-path: polygon(0 30%, 100% 0, 100% 4%, 0 34%);
+    }
+    .fh-stripe--deep {
+      clip-path: polygon(0 37%, 100% 7%, 100% 8.5%, 0 38.5%);
+    }
+  }
+  @media (max-width: 639px) {
+    .rule {
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+    }
+    .rule-pick {
+      grid-column: 2;
+      margin-top: 0.75rem;
+    }
+  }
+</style>

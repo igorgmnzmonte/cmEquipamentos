@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import type { Product } from '../../data/products';
+import Breadcrumb from '../Breadcrumb.astro';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { quoteMessage, waLink } from '../../lib/whatsapp';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const kicker = product.note.charAt(0).toUpperCase() + product.note.slice(1);
+const develop = product.slug === 'force-x';
+// a peça da linha X traz uma coluna de textos contornados à esquerda: mostramos a partir da máquina
+const crop = product.slug === 'cmrouter-x';
+const imgProps = {
+  src: product.image,
+  alt: product.imageAlt,
+  widths: [480, 720, product.image.width],
+  sizes: '(min-width: 1024px) 620px, 92vw',
+  loading: 'eager' as const,
+  fetchpriority: 'high' as const,
+  class: crop ? 'mh-img mh-img--crop' : 'mh-img',
+};
+---
+
+<section class="hero machine-hero overflow-hidden" data-enter aria-labelledby="maquina-h">
+  <div class="wrap">
+    <Breadcrumb items={[{ label: 'Início', path: '/' }, { label: 'Máquinas', path: '/#linhas' }, { label: product.name }]} />
+
+    <div class="hero-text grid12 mt-8 flex-1 items-start gap-y-10 lg:mt-0 lg:content-center">
+      <div class="half-l lg:pr-10">
+        <p class="kicker">{kicker}</p>
+        <h1 id="maquina-h" class="mt-4">{product.name}</h1>
+        <p class="mt-6 max-w-[32rem] text-lg leading-relaxed text-muted">{product.description}</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <Button href={waLink(quoteMessage(product.name))} external>
+            Solicitar orçamento
+            <Icon name="arrow" size={18} />
+          </Button>
+          <Button href="#ficha" variant="secondary" class="max-sm:!hidden">Ver ficha técnica</Button>
+        </div>
+      </div>
+
+      <!-- as peças do cliente trazem textos brancos impressos: a foto fica numa placa branca, sobre a diagonal -->
+      <div class="half-r mh-plate" data-enter-media>
+        {
+          develop ? (
+            <figure class="mh-figure" data-moment="picture-develops">
+              <Image {...imgProps} />
+            </figure>
+          ) : (
+            <Image {...imgProps} />
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* a diagonal do logo como chão do topo: painel claro com corte inclinado e dois traços na borda */
+  /* no celular a barra do WhatsApp fica fixa embaixo: a placa não termina atrás dela */
+  .machine-hero {
+    padding-bottom: calc(var(--hpadb) + var(--bar));
+    /* o chão fica no fundo da própria seção (nada além do .wrap dentro dela): no desktop o painel
+       ocupa a direita com o corte inclinado; em telas estreitas vem de ponta a ponta embaixo */
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><polygon fill='%23E3F2FC' points='0,70.6 100,58 100,100 0,100'/><polygon fill='%231E9BE0' points='0,70.6 100,58 100,59.68 0,72.28'/><polygon fill='%230A5A9C' points='0,73.54 100,60.94 100,61.57 0,74.17'/></svg>") no-repeat 0 0 / 100% 100%;
+  }
+  @media (min-width: 1024px) {
+    .machine-hero {
+      background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><polygon fill='%23E3F2FC' points='63.04,0 100,0 100,100 48.48,100'/><polygon fill='%231E9BE0' points='63.04,0 65.84,0 51.28,100 48.48,100'/><polygon fill='%230A5A9C' points='67.52,0 68.36,0 53.8,100 52.96,100'/></svg>");
+    }
+  }
+  .mh-plate {
+    position: relative;
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: clamp(0.75rem, 1.6vw, 1.75rem);
+    box-shadow: 0 30px 60px -36px rgb(10 90 156 / 0.45);
+  }
+  .mh-figure {
+    margin: 0;
+  }
+  .mh-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .mh-img--crop {
+    aspect-ratio: 690 / 650;
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  @media (min-width: 1024px) {
+    .mh-img {
+      width: auto;
+      max-width: 100%;
+      max-height: calc(100svh - var(--nav) - var(--hgap) - var(--hpadb) - 140px);
+      object-fit: contain;
+    }
+    .mh-img--crop {
+      object-fit: cover;
+    }
+  }
+</style>

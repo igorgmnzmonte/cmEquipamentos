@@ -1,0 +1,129 @@
+---
+import { fresas, materiais } from '../../data/fresas';
+import { contadorTexto } from '../../scripts/fresa-filter';
+
+interface Props {
+  /** id do elemento que contém os cartões */
+  target: string;
+}
+
+const { target } = Astro.props;
+---
+
+<div class="fresa-filter" data-fresa-filter data-target={target}>
+  <div role="group" aria-label="Filtrar por material" class="ff-group" aria-controls={target} hidden>
+    <button type="button" class="ff-btn" aria-pressed="true" data-material="">Todos</button>
+    {
+      materiais.map((m) => (
+        <button type="button" class="ff-btn" aria-pressed="false" data-material={m.id} data-nome={m.nome}>
+          {m.nome}
+        </button>
+      ))
+    }
+  </div>
+  <p class="ff-count font-display tabular" aria-live="polite" data-fresa-count>{contadorTexto(fresas.length)}</p>
+</div>
+
+<script>
+  import type { Material } from '../../data/fresas';
+  import { aplicarFiltro, cartaoOculto, contadorTexto } from '../../scripts/fresa-filter';
+
+  for (const box of document.querySelectorAll<HTMLElement>('[data-fresa-filter]')) {
+    const root = document.getElementById(box.dataset.target ?? '');
+    const count = box.querySelector<HTMLElement>('[data-fresa-count]');
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>('button[data-material]')];
+    if (!root || !count) continue;
+
+    // com JS o filtro funciona: o grupo vem escondido no HTML e aparece aqui
+    box.querySelector<HTMLElement>('.ff-group')?.removeAttribute('hidden');
+
+    // link para um cartão escondido pelo filtro: volta para "Todos" antes de ir até ele
+    const revelar = (id: string) => {
+      if (cartaoOculto(root, id)) buttons.find((b) => !b.dataset.material)?.click();
+    };
+    const idDe = (url: string) => {
+      const u = new URL(url, location.href);
+      return u.pathname === location.pathname ? decodeURIComponent(u.hash.slice(1)) : '';
+    };
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest?.('a[href*="#"]');
+      if (a) revelar(idDe((a as HTMLAnchorElement).href));
+    });
+    addEventListener('hashchange', () => revelar(idDe(location.href)));
+    revelar(idDe(location.href));
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        const m = (btn.dataset.material || null) as Material | null;
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === btn));
+        const n = aplicarFiltro(root, m);
+        for (const chip of root.querySelectorAll<HTMLElement>('[data-m]')) {
+          chip.classList.toggle('is-on', chip.dataset.m === m);
+        }
+        count.textContent = contadorTexto(n, m ? btn.dataset.nome : undefined);
+      });
+    }
+  }
+</script>
+
+<style>
+  .fresa-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .ff-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .ff-btn {
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 120ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ff-btn[aria-pressed='false']:hover {
+      border-color: var(--color-brand);
+      color: var(--color-deep);
+    }
+  }
+  .ff-btn:active {
+    transform: scale(0.98);
+  }
+  .ff-btn[aria-pressed='true'] {
+    background: var(--color-deep);
+    border-color: var(--color-deep);
+    color: #fff;
+  }
+  .ff-count {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ff-btn {
+      transition: none;
+    }
+    .ff-btn:active {
+      transform: none;
+    }
+  }
+</style>
