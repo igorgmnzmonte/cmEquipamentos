@@ -18,4 +18,18 @@ describe('página gerada', () => {
     }
     expect(html).not.toMatch(/maior do Nordeste/i);
   });
+
+  it('números, linhas, tamanhos e Laser/Fiber', () => {
+    expect(html).toContain('id="linhas"');
+    for (const n of ['CMRouter X', 'Force X', 'X 5.0 DUO', 'CMRouter Blue', 'Laser CO2', 'Fiber Split']) {
+      expect(html).toContain(n);
+    }
+    expect(html).toContain('5000 × 1850 mm');
+    expect(html).toContain('Pronta entrega');
+    expect(html).toContain(
+      encodeURIComponent('Olá! Vim pelo site e gostaria de um orçamento da CMRouter Force X.'),
+    );
+    expect(html).toMatch(/data-count="9"/);
+    expect(html).not.toContain('is-placeholder');
+  });
 });

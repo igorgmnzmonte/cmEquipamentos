@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import routerX from '../assets/RouterX.png';
 import routerBlue from '../assets/RouterBlue.png';
+import linhaX from '../assets/linhaX.png';
 import force from '../assets/linhaForce.png';
 import duo from '../assets/Router5.0duo.png';
 import laser from '../assets/laser.png';
@@ -41,8 +42,8 @@ export const featuredRouters: Product[] = [
       { label: 'Spindle', value: '4 CV a ar' },
       { label: 'Deslocamento', value: 'até 20 m/min' },
     ],
-    image: routerX,
-    imageAlt: 'CMRouter X 5.0, router CNC preta com detalhes em azul e mesa de MDF',
+    image: linhaX,
+    imageAlt: 'CMRouter X 3.0, router CNC preta com detalhes em azul e cabeçote de 4 CV',
   },
   {
     id: 'force-x',

@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import { series } from '../data/products';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="bg-surface py-20 md:py-28" aria-labelledby="tamanhos-title">
+  <div class="container-page">
+    <SectionHeading eyebrow="Tamanhos de mesa" title="Do ateliê à indústria." id="tamanhos-title">
+      Duas séries, seis tamanhos de área útil. Escolha pela chapa que você mais corta.
+    </SectionHeading>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-2">
+      {
+        series.map((s, i) => (
+          <article
+            class="overflow-hidden rounded-[1.5rem] border border-line bg-white"
+            data-reveal
+            style={`--reveal-delay:${i * 90}ms`}
+          >
+            <div class="crop bg-white">
+              <Image
+                src={s.image}
+                alt={s.imageAlt}
+                widths={[400, s.image.width]}
+                sizes="(min-width: 768px) 560px, 92vw"
+                class="size-full object-cover object-top"
+              />
+            </div>
+            <div class="border-t border-line p-6 md:p-8">
+              <p class="eyebrow">{s.eyebrow}</p>
+              <h3 class="mt-2 text-2xl font-extrabold tracking-tight">{s.name}</h3>
+              <p class="mt-2 text-muted">{s.description}</p>
+              <table class="mt-6 w-full text-left">
+                <caption class="sr-only">Modelos e área útil da {s.name}</caption>
+                <thead>
+                  <tr class="text-xs uppercase tracking-[0.08em] text-muted">
+                    <th scope="col" class="pb-2 font-medium">Modelo</th>
+                    <th scope="col" class="pb-2 text-right font-medium">Área útil</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {s.sizes.map((z) => (
+                    <tr class="border-t border-line">
+                      <th scope="row" class="py-3 font-display text-lg font-bold text-deep">
+                        {z.model}
+                      </th>
+                      <td class="py-3 text-right font-display text-lg font-semibold text-ink tabular">
+                        {z.area}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* As peças originais trazem uma tabela de medidas impressa embaixo; mostramos só a máquina. */
+  .crop {
+    aspect-ratio: 684 / 620;
+    overflow: hidden;
+  }
+</style>
