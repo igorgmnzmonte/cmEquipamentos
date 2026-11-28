@@ -88,51 +88,33 @@
     margin-inline: auto;
   }
 
+  /* cada seção tem pelo menos uma tela de altura e cresce quando o conteúdo não cabe
+     (altura fixa cortava o conteúdo em telas baixas, como notebooks de 1366x768) */
   main > section,
   footer.closing {
     position: relative;
     box-sizing: border-box;
-    height: calc(var(--h, 1) * 100vh);
-    height: calc(var(--h, 1) * 100svh);
+    display: flex;
+    flex-direction: column;
+    min-height: calc(var(--h, 1) * 100vh);
+    min-height: calc(var(--h, 1) * 100svh);
     padding: var(--padt) 0 calc(var(--padb) + var(--bar));
   }
   main > section > .wrap,
   footer.closing > .wrap {
     position: relative;
-    height: 100%;
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
   }
-  /* o hero: exatamente a primeira tela, o cabeçalho fixo por cima */
+  /* o hero: a primeira tela, o cabeçalho fixo por cima */
   main > section.hero {
     padding: calc(var(--nav) + var(--hgap)) 0 var(--hpadb);
-  }
-
-  /* de 640 a 1279 e no celular a seção tem pelo menos suas telas e cresce com o conteúdo */
-  @media (max-width: 1279px) {
-    main > section,
-    footer.closing {
-      height: auto;
-      min-height: calc(var(--h, 1) * 100vh);
-      min-height: calc(var(--h, 1) * 100svh);
-    }
   }
   @media (max-width: 639px) {
     main > section:not(.hero),
     footer.closing {
       min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
-    }
-  }
-  @media (max-width: 1279px) {
-    main > section > .wrap,
-    footer.closing > .wrap {
-      height: auto;
-      flex: 1 0 auto;
-    }
-    main > section,
-    footer.closing {
-      display: flex;
-      flex-direction: column;
     }
   }
 
