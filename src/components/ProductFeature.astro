@@ -71,7 +71,7 @@ const titleId = `${product.id}-h`;
                 alt={product.imageAlt}
                 widths={[480, product.image.width]}
                 sizes="(min-width: 1024px) 600px, 92vw"
-                class:list={['stage-img', product.cropTop && 'crop-top']}
+                class="stage-img"
               />
             </figure>
           ) : (
@@ -81,7 +81,7 @@ const titleId = `${product.id}-h`;
                 alt={product.imageAlt}
                 widths={[480, product.image.width]}
                 sizes="(min-width: 1024px) 600px, 92vw"
-                class:list={['stage-img', product.cropTop && 'crop-top']}
+                class="stage-img"
               />
             </div>
           )
@@ -106,22 +106,10 @@ const titleId = `${product.id}-h`;
     max-width: 100%;
     padding: 1.5rem;
   }
-  .stage-img.crop-top {
-    aspect-ratio: 684 / 600;
-    width: 100%;
-    object-fit: cover;
-    object-position: top;
-    padding: 0;
-  }
   @media (min-width: 1024px) {
     .stage-img {
       max-height: min(560px, calc(100svh - var(--padt) - var(--padb) - 40px));
       object-fit: contain;
-    }
-    .stage-img.crop-top {
-      object-fit: cover;
-      width: auto;
-      margin-inline: auto;
     }
   }
 </style>

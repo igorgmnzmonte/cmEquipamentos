@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import ProductFeature from '../components/ProductFeature.astro';
-import Machines from '../components/Machines.astro';
 import WhyCM from '../components/WhyCM.astro';
 import Testimonial from '../components/Testimonial.astro';
 import HowItWorks from '../components/HowItWorks.astro';
@@ -14,8 +13,8 @@ import { featuredRouters } from '../data/products';
 import { site } from '../data/site';
 
 const title = 'CM Equipamentos — Router CNC no Nordeste';
-const description = `Fabricante de router CNC, laser CO2 e laser fiber em Cabedelo-PB desde ${site.foundedYear}. Instalação, treinamento e suporte em todo o Nordeste.`;
-const [x, force, duo, blue] = featuredRouters;
+const description = `Fabricante de router CNC e fresas em Cabedelo-PB desde ${site.foundedYear}. Instalação, treinamento e suporte em todo o Nordeste.`;
+const [x, force, duo] = featuredRouters;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -26,8 +25,6 @@ const [x, force, duo, blue] = featuredRouters;
     <ProductFeature product={x!} />
     <ProductFeature product={force!} develop surface />
     <ProductFeature product={duo!} />
-    <ProductFeature product={blue!} surface />
-    <Machines />
     <WhyCM />
     <Testimonial />
     <HowItWorks />

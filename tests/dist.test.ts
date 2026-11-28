@@ -19,18 +19,21 @@ describe('página gerada', () => {
     expect(html).not.toMatch(/maior do Nordeste/i);
   });
 
-  it('números, linhas, tamanhos e Laser/Fiber', () => {
+  it('números, linhas e tamanhos', () => {
     expect(html).toContain('id="linhas"');
-    for (const n of ['CMRouter X', 'Force X', 'X 5.0 DUO', 'CMRouter Blue', 'Laser CO2', 'Fiber Split']) {
+    for (const n of ['CMRouter X', 'Force X', 'X 5.0 DUO']) {
       expect(html).toContain(n);
     }
     expect(html).toContain('5000 × 1850 mm');
-    expect(html).toContain('Pronta entrega');
     expect(html).toContain(
       encodeURIComponent('Olá! Vim pelo site e gostaria de um orçamento da CMRouter Force X.'),
     );
     expect(html).toMatch(/data-founded="2017" data-stat="years"/);
     expect(html).not.toContain('is-placeholder');
+  });
+
+  it('sem vestígio de Blue, Laser ou Fiber', () => {
+    expect(html).not.toMatch(/blue|laser|fiber/i);
   });
 
   it('diferenciais, depoimento e como funciona', () => {
@@ -48,7 +51,6 @@ describe('página gerada', () => {
     expect(html).toContain('Av. Santa Isabel, 76');
     expect(html).toContain('(83) 99801-2706');
     expect(html).toContain('instagram.com/cm.equipamentos');
-    expect(html).toContain('CMRouter Blue 1.0');
     expect(html).not.toContain('@cmequipamentos.com.br');
   });
 

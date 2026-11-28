@@ -39,3 +39,9 @@ export const testimonial = {
   place: 'Recife-PE',
   product: 'CMRouter 2.5',
 } as const;
+
+export const included: { title: string; text: string }[] = [
+  { title: 'Instalação na sua empresa', text: 'Nossa equipe entrega e instala a máquina no seu espaço, pronta para produzir.' },
+  { title: 'Treinamento do operador', text: 'Treinamento para sua equipe operar com segurança e tirar o máximo da máquina.' },
+  { title: 'Garantia de 1 ano', text: 'Cobertura contra defeitos de fabricação, com peças de reposição sempre à mão.' },
+];
