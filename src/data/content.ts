@@ -1,3 +1,5 @@
+import { site } from './site';
+
 export const reasons: { title: string; text: string }[] = [
   {
     title: 'Fabricação própria no Nordeste',
@@ -40,8 +42,12 @@ export const testimonial = {
   product: 'CMRouter 2.5',
 } as const;
 
+/** Descrição fixa da empresa: meta description da home e LocalBusiness do JSON-LD. */
+export const companyDescription = `Fabricante de router CNC e fresas em Cabedelo-PB desde ${site.foundedYear}. Instalação, treinamento e suporte em todo o Nordeste.`;
+
 export const included: { title: string; text: string }[] = [
   { title: 'Instalação na sua empresa', text: 'Nossa equipe entrega e instala a máquina no seu espaço, pronta para produzir.' },
   { title: 'Treinamento do operador', text: 'Treinamento para sua equipe operar com segurança e tirar o máximo da máquina.' },
+  // Pendente de confirmação do cliente: prazo e cobertura da garantia; o cliente deve revisar.
   { title: 'Garantia de 1 ano', text: 'Cobertura contra defeitos de fabricação, com peças de reposição sempre à mão.' },
 ];

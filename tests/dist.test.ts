@@ -45,8 +45,10 @@ describe('página gerada', () => {
     expect(html).toContain('Ver todas as fresas');
   });
 
-  it('sem vestígio de Blue, Laser ou Fiber', () => {
-    expect(html).not.toMatch(/blue|laser|fiber/i);
+  it('sem vestígio de Blue, Laser ou Fiber em nenhuma página', () => {
+    for (const page of ['index.html', 'fresas/index.html', ...['cmrouter-x', 'force-x', 'x-5-0-duo'].map((s) => `maquinas/${s}/index.html`)]) {
+      expect(readDist(page), page).not.toMatch(/blue|laser|fiber/i);
+    }
   });
 
   it('diferenciais, depoimento e como funciona', () => {
@@ -80,6 +82,32 @@ describe('página gerada', () => {
   it('anos e © recalculados no navegador', () => {
     expect(html).toMatch(/data-founded="2017"/);
     expect(html).toMatch(/data-current-year/);
+  });
+});
+
+describe('SEO do negócio', () => {
+  const business = (page: string) => {
+    const blocks = [...readDist(page).matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]!));
+    return blocks.find((b) => b['@type'] === 'LocalBusiness');
+  };
+
+  it('descrição do LocalBusiness é fixa, não a da página', () => {
+    const home = business('index.html').description;
+    expect(home).toContain('Fabricante de router CNC e fresas em Cabedelo-PB');
+    const force = business('maquinas/force-x/index.html').description;
+    expect(force).toBe(home);
+    expect(force).not.toContain('Easy Servo');
+  });
+});
+
+describe('teaser de fresas na home', () => {
+  it('cada cartão leva ao seu tipo na página de fresas', () => {
+    const ids = [...html.matchAll(/class="ft-card"/g)];
+    expect(ids).toHaveLength(4);
+    const links = [...html.matchAll(/<a href="\/fresas\/#([a-z0-9-]+)" class="ft-card"/g)].map((m) => m[1]!);
+    expect(links).toHaveLength(4);
+    const fresas = readDist('fresas/index.html');
+    for (const id of links) expect(fresas).toContain(`<article id="${id}"`);
   });
 });
 
@@ -143,15 +171,16 @@ describe('ajustes da verificação de layout e do gate', () => {
     }
   });
 
-  it('ficha sem esquema genérico e comparação com foto de cada linha', () => {
+  it('ficha sem esquema genérico e comparação só em texto, sem fotos', () => {
     for (const slug of ['cmrouter-x', 'force-x', 'x-5-0-duo']) {
       // a ficha não inventa desenho da máquina: só a lista com ícones (e a foto real, na linha X)
       expect(machine(slug)).not.toMatch(/drawing-mark|Esquema de frente/);
       expect(machine(slug)).not.toMatch(/style="--hm: 2"/);
     }
     for (const slug of ['cmrouter-x', 'force-x', 'x-5-0-duo']) {
-      // três na tabela (tela larga) e três nos cartões (celular)
-      expect(machine(slug).match(/class="cmp-img"/g) ?? []).toHaveLength(6);
+      // a comparação é uma tabela de texto (e cartões no celular), sem fotos
+      expect(machine(slug)).not.toMatch(/cmp-img|cmp-photo/);
+      expect(machine(slug)).toContain('id="comparar-h"');
     }
   });
 });
@@ -164,5 +193,11 @@ describe('página de fresas', () => {
     expect(f).toContain(encodeURIComponent('Olá! Vim pelo site e gostaria de consultar medidas e preço da fresa Compressão.'));
     expect(f).toContain('aria-pressed="true"');
     expect(f).toContain('"@type":"ItemList"');
+  });
+
+  it('sem JS o filtro fica escondido e aponta para a lista', () => {
+    const f = readDist('fresas/index.html');
+    expect(f).toMatch(/<div role="group"[^>]*\bhidden\b/);
+    expect(f).toMatch(/aria-controls="fresas-lista"/);
   });
 });

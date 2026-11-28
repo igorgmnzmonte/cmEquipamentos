@@ -8,7 +8,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run tests/unit",
-    "test:dist": "astro build && vitest run tests/dist.test.ts",
+    "test:dist": "astro build && vitest run tests/dist.test.ts && pnpm test:dist:base",
+    "test:dist:base": "BASE_PATH=/cmEquipamentos SITE_URL=https://igorgmnzmonte.github.io astro build --outDir dist-base && vitest run tests/dist-base.test.ts",
     "test:layout": "node scripts/check-layout.mjs http://localhost:4321"
   },
   "dependencies": {

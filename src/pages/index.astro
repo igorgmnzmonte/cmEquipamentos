@@ -11,10 +11,10 @@ import QuoteSection from '../components/QuoteSection.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { featuredRouters } from '../data/products';
-import { site } from '../data/site';
+import { companyDescription } from '../data/content';
 
 const title = 'CM Equipamentos — Router CNC no Nordeste';
-const description = `Fabricante de router CNC e fresas em Cabedelo-PB desde ${site.foundedYear}. Instalação, treinamento e suporte em todo o Nordeste.`;
+const description = companyDescription;
 const [x, force, duo] = featuredRouters;
 ---
 

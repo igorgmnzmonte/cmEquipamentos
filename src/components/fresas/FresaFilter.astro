@@ -11,7 +11,7 @@ const { target } = Astro.props;
 ---
 
 <div class="fresa-filter" data-fresa-filter data-target={target}>
-  <div role="group" aria-label="Filtrar por material" class="ff-group">
+  <div role="group" aria-label="Filtrar por material" class="ff-group" aria-controls={target} hidden>
     <button type="button" class="ff-btn" aria-pressed="true" data-material="">Todos</button>
     {
       materiais.map((m) => (
@@ -26,13 +26,31 @@ const { target } = Astro.props;
 
 <script>
   import type { Material } from '../../data/fresas';
-  import { aplicarFiltro, contadorTexto } from '../../scripts/fresa-filter';
+  import { aplicarFiltro, cartaoOculto, contadorTexto } from '../../scripts/fresa-filter';
 
   for (const box of document.querySelectorAll<HTMLElement>('[data-fresa-filter]')) {
     const root = document.getElementById(box.dataset.target ?? '');
     const count = box.querySelector<HTMLElement>('[data-fresa-count]');
     const buttons = [...box.querySelectorAll<HTMLButtonElement>('button[data-material]')];
     if (!root || !count) continue;
+
+    // com JS o filtro funciona: o grupo vem escondido no HTML e aparece aqui
+    box.querySelector<HTMLElement>('.ff-group')?.removeAttribute('hidden');
+
+    // link para um cartão escondido pelo filtro: volta para "Todos" antes de ir até ele
+    const revelar = (id: string) => {
+      if (cartaoOculto(root, id)) buttons.find((b) => !b.dataset.material)?.click();
+    };
+    const idDe = (url: string) => {
+      const u = new URL(url, location.href);
+      return u.pathname === location.pathname ? decodeURIComponent(u.hash.slice(1)) : '';
+    };
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest?.('a[href*="#"]');
+      if (a) revelar(idDe((a as HTMLAnchorElement).href));
+    });
+    addEventListener('hashchange', () => revelar(idDe(location.href)));
+    revelar(idDe(location.href));
 
     for (const btn of buttons) {
       btn.addEventListener('click', () => {

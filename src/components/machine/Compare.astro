@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import { featuredRouters, type Product } from '../../data/products';
 import Icon from '../Icon.astro';
 import { href } from '../../lib/base-path';
@@ -35,9 +34,6 @@ const value = (m: Product, label: string) => m.specs.find((s) => s.label === lab
             {
               machines.map((m) => (
                 <th scope="col" class:list={['cmp-head', m.slug === current.slug && 'is-current']}>
-                  <span class="cmp-photo mb-3">
-                    <Image src={m.image} alt="" widths={[480]} sizes="320px" class="cmp-img" />
-                  </span>
                   <span class="block font-display text-lg font-extrabold leading-tight text-ink sm:text-xl">{m.short}</span>
                   {m.slug === current.slug ? (
                     <span class="mt-2 flex min-h-11 items-center text-sm font-normal text-deep">Esta máquina</span>
@@ -78,9 +74,6 @@ const value = (m: Product, label: string) => m.specs.find((s) => s.label === lab
         {
           machines.map((m) => (
             <li class:list={['cmp-card', m.slug === current.slug && 'is-current']}>
-              <span class="cmp-photo cmp-photo--card mb-3">
-                <Image src={m.image} alt="" widths={[480]} sizes="92vw" class="cmp-img" />
-              </span>
               <div class="flex items-baseline justify-between gap-3">
                 <h3>{m.short}</h3>
                 {m.slug === current.slug ? (
@@ -144,29 +137,6 @@ const value = (m: Product, label: string) => m.specs.find((s) => s.label === lab
   }
   .cmp tbody tr:last-child td.is-current {
     border-radius: 0 0 0.75rem 0.75rem;
-  }
-  /* a foto de cada linha na mesma placa quadriculada dos desenhos */
-  .cmp-photo {
-    display: block;
-    border: 1px solid var(--color-line);
-    border-radius: 0.75rem;
-    background-color: #fff;
-    background-image:
-      linear-gradient(var(--color-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-position: center -1px;
-    overflow: hidden;
-  }
-  .cmp-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 932 / 650;
-    object-fit: contain;
-  }
-  .cmp-photo--card .cmp-img {
-    height: 150px;
   }
   .cmp-link:hover {
     color: var(--color-ink);

@@ -19,7 +19,7 @@ const link = href('fresas/');
       {
         destaques.map((f) => (
           <li>
-            <a href={link} class="ft-card">
+            <a href={href(`fresas/#${f.id}`)} class="ft-card">
               <span class="ft-plate">
                 <FresaProfile perfil={f.perfil} class="ft-draw text-deep" />
               </span>

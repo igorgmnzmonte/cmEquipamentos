@@ -10,3 +10,6 @@ export const asset = (path: string) => joinBase(import.meta.env.BASE_URL, path);
 
 /** Link para outra página do site, com a subpasta configurada. */
 export const href = asset;
+
+/** URL absoluta da raiz do site, sempre com barra no fim (ex.: https://host/cmEquipamentos/). */
+export const baseUrl = (origin: string | URL) => new URL(joinBase(import.meta.env.BASE_URL, ''), origin).href;

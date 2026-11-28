@@ -16,3 +16,10 @@ export function contadorTexto(n: number, nomeMaterial?: string): string {
   const tipos = `${n} ${n === 1 ? 'tipo' : 'tipos'}`;
   return nomeMaterial ? `${tipos} para ${nomeMaterial}` : tipos;
 }
+
+/** O id aponta para um cartão que o filtro está escondendo? */
+export function cartaoOculto(root: HTMLElement, id: string): boolean {
+  if (!id) return false;
+  const card = [...root.querySelectorAll<HTMLElement>('article[data-materiais]')].find((c) => c.id === id);
+  return !!card?.hasAttribute('hidden');
+}

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { aplicarFiltro, contadorTexto } from '../../src/scripts/fresa-filter';
+import { aplicarFiltro, contadorTexto, cartaoOculto } from '../../src/scripts/fresa-filter';
 
 let root: HTMLElement;
 
@@ -39,5 +39,14 @@ describe('contadorTexto', () => {
     expect(contadorTexto(8)).toBe('8 tipos');
     expect(contadorTexto(2, 'ACM')).toBe('2 tipos para ACM');
     expect(contadorTexto(1, 'Alumínio')).toBe('1 tipo para Alumínio');
+  });
+});
+
+describe('cartaoOculto', () => {
+  it('diz se o id aponta para um cartão escondido pelo filtro', () => {
+    root.innerHTML = '<article id="a" data-materiais="acm"></article><article id="b" data-materiais="mdf" hidden></article>';
+    expect(cartaoOculto(root, 'a')).toBe(false);
+    expect(cartaoOculto(root, 'b')).toBe(true);
+    expect(cartaoOculto(root, 'nada')).toBe(false);
   });
 });
