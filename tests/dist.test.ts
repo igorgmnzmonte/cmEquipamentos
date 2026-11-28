@@ -89,4 +89,13 @@ describe('páginas de máquina', () => {
     expect(readDist('maquinas/cmrouter-x/index.html')).toContain('5000 × 1850 mm');
     expect(readDist('maquinas/x-5-0-duo/index.html')).toContain('2 × 3 CV');
   });
+
+  it('o formulário de cada página já vem com o modelo da página', () => {
+    const pages = { 'cmrouter-x': 'CMRouter X', 'force-x': 'CMRouter Force X', 'x-5-0-duo': 'CMRouter X 5.0 DUO' };
+    for (const [slug, name] of Object.entries(pages)) {
+      const selected = [...readDist(`maquinas/${slug}/index.html`).matchAll(/<option[^>]*selected[^>]*>/g)];
+      expect(selected).toHaveLength(1);
+      expect(selected[0]![0]).toContain(`value="${name}"`);
+    }
+  });
 });

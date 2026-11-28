@@ -84,10 +84,9 @@ export const featuredRouters: Product[] = [
   },
 ];
 
-/** Todos os modelos, para o seletor do formulário de orçamento. */
+/** Todos os modelos, para o seletor do formulário de orçamento.
+ *  Cada máquina tem a opção com o próprio nome (a página dela a pré-seleciona), seguida dos tamanhos. */
 export const allModels: string[] = [
-  ...featuredRouters.flatMap((p) =>
-    p.sizes ? p.sizes.map((z) => `CMRouter ${z.model}`) : [p.name],
-  ),
+  ...featuredRouters.flatMap((p) => [p.name, ...(p.sizes ?? []).map((z) => `CMRouter ${z.model}`)]),
   'Fresas',
 ];

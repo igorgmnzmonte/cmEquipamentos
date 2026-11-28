@@ -12,6 +12,19 @@ describe('products', () => {
     expect(allModels).toContain('Fresas');
   });
 
+  it('cada máquina tem uma opção com o próprio nome, antes dos tamanhos', () => {
+    expect(allModels).toEqual([
+      'CMRouter X',
+      'CMRouter X 2.5',
+      'CMRouter X 3.0',
+      'CMRouter X 5.0',
+      'CMRouter Force X',
+      'CMRouter X 5.0 DUO',
+      'Fresas',
+    ]);
+    for (const p of featuredRouters) expect(allModels).toContain(p.name);
+  });
+
   it('href é alias de asset', () => {
     expect(typeof href).toBe('function');
   });
